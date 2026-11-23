@@ -1,0 +1,47 @@
+{
+  "jobs": [
+    {
+      "id": "northstar-frontend",
+      "title": "Junior Frontend Developer",
+      "company": "Northstar Studio",
+      "location": "Lahore",
+      "arrangement": "Hybrid",
+      "schedule": "Full-time",
+      "source": "Company careers page",
+      "description": "Build reusable React components, fix responsive layout issues and work with a designer to improve the studio’s client websites.",
+      "requirements": "A CV that describes your JavaScript work and a link to one relevant project.",
+      "bookmarked": true
+    },
+    {
+      "id": "cedar-mobile",
+      "title": "Mobile Developer Intern",
+      "company": "Cedar Labs",
+      "location": "Islamabad",
+      "arrangement": "On-site",
+      "schedule": "Internship",
+      "source": "Company careers page",
+      "description": "Help test and build React Native features for an internal mobile app. Pair with an engineer to investigate UI bugs.",
+      "requirements": "A CV with one mobile or JavaScript project and a short description of your contribution.",
+      "bookmarked": false
+    }
+  ],
+  "cvs": [
+    { "id": "frontend-cv", "name": "Frontend CV", "version": "November 2026", "focus": "React and responsive web projects" },
+    { "id": "mobile-cv", "name": "Mobile CV", "version": "November 2026", "focus": "React Native and mobile projects" }
+  ],
+  "applications": [
+    {
+      "jobId": "northstar-frontend",
+      "cvId": "frontend-cv",
+      "status": "In preparation",
+      "notes": "Add my JavaScript project and review the role requirements.",
+      "nextStep": "Review the project section of my CV."
+    },
+    {
+      "jobId": "cedar-mobile",
+      "cvId": "mobile-cv",
+      "status": "Awaiting response",
+      "submittedOn": "21 November 2026"
+    }
+  ]
+}
