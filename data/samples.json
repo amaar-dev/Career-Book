@@ -70,13 +70,47 @@
       "id": "frontend-cv",
       "name": "Frontend CV",
       "version": "November 2026",
-      "focus": "React and responsive web projects"
+      "focus": "React and responsive web projects",
+      "sample": true,
+      "role": "Frontend Developer",
+      "updatedAt": "2026-11-18",
+      "content": {
+        "summary": "Sample frontend CV focused on responsive interfaces and accessible web components.",
+        "skills": [
+          "React",
+          "JavaScript",
+          "CSS"
+        ],
+        "projects": [
+          {
+            "name": "Responsive portfolio",
+            "description": "Built a project gallery with keyboard-friendly navigation and responsive layouts."
+          }
+        ]
+      }
     },
     {
       "id": "mobile-cv",
       "name": "Mobile CV",
       "version": "November 2026",
-      "focus": "React Native and mobile projects"
+      "focus": "React Native and mobile projects",
+      "sample": true,
+      "role": "Mobile Developer",
+      "updatedAt": "2026-11-20",
+      "content": {
+        "summary": "Sample mobile CV focused on building and testing React Native screens.",
+        "skills": [
+          "React Native",
+          "Expo",
+          "JavaScript"
+        ],
+        "projects": [
+          {
+            "name": "Mobile task planner",
+            "description": "Built a multi-screen task planner and tested form validation on small screens."
+          }
+        ]
+      }
     }
   ],
   "applications": [

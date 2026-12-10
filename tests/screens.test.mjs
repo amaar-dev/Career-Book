@@ -114,3 +114,25 @@ test('web persistence restores notes, saved snapshots, title tags and independen
     assert.deepEqual(await storage.readCache('vacancies'),{jobs:[]});
   } finally { delete globalThis.window; }
 });
+
+test('CV Library opens the selected stable version and distinguishes sample content', () => {
+  const { default: Library } = load('../screens/CVLibraryScreen.js');
+  const { default: CVDetails } = load('../screens/CVDetailsScreen.js');
+  const { cvs, applications } = require('../data/samples.json');
+  let selected;
+  const props = { cvs, openCV: id => { selected = id; } };
+  const cards = elements(Library(props)).filter(item => item.props.onPress);
+  assert.equal(cards.length, cvs.length);
+  for (const [index, card] of cards.entries()) {
+    card.props.onPress();
+    assert.equal(selected, cvs[index].id);
+    const html = render(CVDetails, { cv: cvs.find(cv => cv.id === selected) });
+    for (const label of [cvs[index].name, cvs[index].role, cvs[index].content.projects[0].name, 'Updated', 'Sample CV version']) {
+      assert.ok(html.includes(label), label);
+    }
+    assert.ok(!html.includes(cvs[1 - index].content.projects[0].name));
+  }
+  assert.ok(applications.every(application => cvs.some(cv => cv.id === application.cvId)));
+  assert.match(render(Library, { cvs: [] }), /no CV versions yet/);
+  assert.match(render(CVDetails, {}), /CV unavailable/);
+});

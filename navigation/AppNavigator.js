@@ -4,6 +4,7 @@ import SideMenu from '../components/SideMenu';
 import useVacancies from '../logic/useVacancies';
 import samples from '../data/samples.json';
 import ApplicationTrackerScreen from '../screens/ApplicationTrackerScreen';
+import CVDetailsScreen from '../screens/CVDetailsScreen';
 import CVLibraryScreen from '../screens/CVLibraryScreen';
 import DraftApplicationsScreen from '../screens/DraftApplicationsScreen';
 import HomeScreen from '../screens/HomeScreen';
@@ -89,6 +90,10 @@ export default function AppNavigator() {
     }
   }
 
+  function openCV(cvId) {
+    setRoutes(previous => [...previous, { page: 'cv-details', cvId }]);
+  }
+
   const openJob = job => push('details', job);
   const openPreparation = value => push('prepare', typeof value === 'string' ? jobs.find(j => j.id === value) : value);
   const job = route.job;
@@ -110,7 +115,10 @@ export default function AppNavigator() {
       page = <ApplicationTrackerScreen submissions={submissions} jobs={jobs} />;
       break;
     case 'cvs':
-      page = <CVLibraryScreen cvs={cvs} />;
+      page = <CVLibraryScreen cvs={cvs} openCV={openCV} />;
+      break;
+    case 'cv-details':
+      page = <CVDetailsScreen cv={cvs.find(item => item.id === route.cvId)} />;
       break;
     case 'details':
       page = <JobDetailsScreen search={search} job={job} openPreparation={openPreparation} />;
@@ -158,7 +166,7 @@ export default function AppNavigator() {
         {menuOpen && (
           <SideMenu
             pages={pages}
-            currentPage={[...routes].reverse().find((entry) => !entry.jobId)?.page}
+            currentPage={[...routes].reverse().find((entry) => !entry.jobId && !entry.cvId)?.page}
             onNavigate={navigate}
             onDismiss={() => setMenuOpen(false)}
           />
