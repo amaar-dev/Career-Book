@@ -48,7 +48,12 @@ export default function VacancyCard({ job, saved, toggle, openJob, showSavedDate
               <Text style={styles.external}>Open posting ↗</Text>
             </Pressable>
           ) : <Text style={styles.small}>Sample vacancy</Text>}
-          {job.sourceUrl && <Text style={styles.small}>{job.source}</Text>}
+          {job.sourceUrl && (job.source === 'Himalayas' ? (
+            <Pressable accessibilityRole="link" accessibilityLabel="Visit Himalayas, the vacancy source"
+              hitSlop={4} onPress={() => openPosting({ sourceUrl: 'https://himalayas.app' })} style={styles.link}>
+              <Text style={styles.external}>Himalayas ↗</Text>
+            </Pressable>
+          ) : <Text style={styles.small}>{job.source}</Text>)}
           {job.isNew && !showSavedDate && <Text style={styles.badge}>NEW</Text>}
         </View>
         {showSavedDate && <Text style={styles.small}>Saved {postingDate(job.savedAt)}</Text>}

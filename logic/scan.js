@@ -74,14 +74,15 @@ export async function scan({ cache, employers, directories, storage, signal, pre
   rotate('employers', known.filter(item => !priority.includes(item.company)), 4);
   rotate('found', [...discovered.values()].map(([name, url]) =>
     identify(url, name) || referenceSource({ name, careers_url: url })), 3);
-  rotate('catalog', catalogSources(catalog), 12, source => !recent[source.key]);
+  rotate('catalog', catalogSources(catalog), 12, source =>
+    source.type !== 'himalayas' && !recent[source.key]); // The dedicated feed already covers Himalayas.
   emit();
 
   async function visit(source) {
     if (signal.aborted) return;
     let changed = false;
     try {
-      const { jobs, complete } = source.entry
+      const { jobs, complete, warning } = source.entry
         ? await getReferenceJobs(source, signal, now, preferences())
         : await getJobs(source, signal, now);
       if (signal.aborted) return;
@@ -92,6 +93,7 @@ export async function scan({ cache, employers, directories, storage, signal, pre
       }
       recent[source.key] = now;
       stats.succeeded++;
+      if (warning) stats.failed.push({ name: source.company || source.label, message: warning });
       changed = true;
     } catch (error) {
       if (signal.aborted) return;

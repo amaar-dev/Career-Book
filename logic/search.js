@@ -17,6 +17,7 @@ export function filterJobs(jobs, { tags = [], query = '', all = false, onlyNew =
   const include = tags.filter(tag => !tag.startsWith('-'));
   const exclude = tags.filter(tag => tag.startsWith('-')).map(tag => tag.slice(1));
   return jobs.filter(job => {
+    if (job.expiresAt && job.expiresAt <= now) return false;
     if (days && (!job.publishedAt || job.publishedAt < now - days * 86400000 || job.publishedAt > now)) return false;
     if (onlyNew && !job.isNew) return false;
     if (!titleMatches(job.title, query) || exclude.some(tag => titleMatches(job.title, tag))) return false;
@@ -60,6 +61,7 @@ export function normalise(source, row, at) {
     location: cleanText(row.location), arrangement: cleanText(row.arrangement), schedule: cleanText(row.schedule),
     description: cleanText(row.description).slice(0, 2400), fetchedAt: at,
     publishedAt: Number.isFinite(date) ? date : null,
+    ...(Number.isFinite(row.expiresAt) ? { expiresAt: row.expiresAt } : {}),
   };
 }
 
@@ -97,7 +99,7 @@ export function createIndex(cache, now) {
     }
   }
   for (const job of cache.jobs || []) {
-    if (job.fetchedAt >= now - MAX_AGE) put({ ...job, isNew: false });
+    if (job.fetchedAt >= now - MAX_AGE && (!job.expiresAt || job.expiresAt > now)) put({ ...job, isNew: false });
   }
   return {
     merge(source, jobs, complete) {

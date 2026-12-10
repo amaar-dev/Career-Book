@@ -44,6 +44,7 @@ export function identify(url, name) {
     return board('lever', 'Lever', first, 'https://api.' + (eu ? 'eu.' : '') + 'lever.co/v0/postings/' + first + '?mode=json', null, (eu ? 'eu:' : '') + first);
   }
   if (host === 'apply.workable.com') {
+    if (first === 'j' && second) return null; // A short link to a vacancy, not a company board.
     return board('workable', 'Workable', first, 'https://apply.workable.com/api/v1/widget/accounts/' + first + '?details=true');
   }
   if (host === 'careers.smartrecruiters.com' || host === 'jobs.smartrecruiters.com') {

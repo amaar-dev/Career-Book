@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { directoryBoard, identify, feeds, platforms } from '../data/sources/boards.js';
 import { loadDirectory, chooseBoards, discoveredLinks } from '../data/sources/catalog.js';
+import { resolveWorkableSlug } from '../data/sources/career-ops/workable.js';
 import { fetchJobs, parseJobs, request } from '../data/sources/providers.js';
 import { scan, emptyCache } from '../logic/scan.js';
 import { compact, createIndex, filterJobs, normalise, place, postingDate, samePosting, toggleSaved } from '../logic/search.js';
@@ -76,7 +77,7 @@ test('platform and feed payloads use one job shape and preserve separate applica
     smartrecruiters: {content:[{name:'A',id:1,company:{identifier:'test'}}]}, recruitee: {offers:[{title:'A',careers_url:url}]},
     himalayas:{jobs:[{title:'A',guid:url}]}, remoteok:[{legal:'info'},{position:'A',url}],
     jobicy:{jobs:[{jobTitle:'A',url}]}, arbeitnow:{data:[{title:'A',url}]},
-    python:'<rss><channel><item><title>A, Test</title><link>'+url+'</link></item></channel></rss>',
+    python:'<rss><channel><item><title>A, Test</title><link>https://www.python.org/jobs/1/</link></item></channel></rss>',
     wwr:'<rss><channel><item><title><![CDATA[Test: A]]></title><link>'+url+'</link></item></channel></rss>',
   };
   for (const [type, data] of Object.entries(examples)) {
@@ -96,6 +97,84 @@ test('platform and feed payloads use one job shape and preserve separate applica
 test('discovery reads supported employer links from a feed and admits unknown companies', () => {
   const job = vacancy(1, 'Sales', { applyUrl: 'https://jobs.lever.co/newco/37?ref=abc' });
   assert.deepEqual(discoveredLinks([job,job], new Set([company.key])), [['Test', 'https://jobs.lever.co/newco/37']]);
+});
+
+test('Workable vacancy short links are not treated as employer accounts', () => {
+  const short = 'https://apply.workable.com/j/ABC123/';
+  const company = 'https://apply.workable.com/devsinc-17/';
+  assert.equal(identify(short), null);
+  assert.equal(resolveWorkableSlug({ careers_url: short }), null);
+  for (const url of [company, company + 'j/ABC123/']) {
+    assert.equal(identify(url).endpoint, 'https://apply.workable.com/api/v1/widget/accounts/devsinc-17?details=true');
+    assert.equal(resolveWorkableSlug({ careers_url: url }), 'devsinc-17');
+  }
+});
+
+test('the direct Python.org RSS request reads location, posting date and original links', async () => {
+  const source = feeds.find(feed => feed.type === 'python');
+  const url = 'https://www.python.org/jobs/1234/';
+  const xml = `<rss><channel><item><title>Python Engineer, Example</title>
+    <link>${url}</link><pubDate>Wed, 09 Dec 2026 10:00:00 GMT</pubDate>
+    <description><![CDATA[Remote, Pakistan
+    <p>Build Python services.</p>]]></description></item></channel></rss>`;
+  const { jobs } = await fetchJobs(source, null, now, async (endpoint, options) => {
+    assert.equal(endpoint, 'https://www.python.org/jobs/feed/rss/');
+    assert.equal(options.asText, true);
+    return xml;
+  });
+  assert.equal(jobs[0].sourceUrl, url);
+  assert.equal(jobs[0].company, 'Example');
+  assert.equal(jobs[0].location, 'Remote, Pakistan');
+  assert.equal(jobs[0].publishedAt, now - 7200000);
+  assert.match(jobs[0].description, /Build Python services/);
+});
+
+function himalayasJob(id, expiryDate = (now + day) / 1000) {
+  const guid = 'https://himalayas.app/companies/example/jobs/' + id;
+  return { title: 'Python Engineer', companyName: 'Example', guid,
+    applicationLink: guid + '?utm_source=api', pubDate: (now - day) / 1000, expiryDate };
+}
+
+test('Himalayas reads up to three direct pages, deduplicates and filters expired jobs', async () => {
+  const source = feeds.find(feed => feed.type === 'himalayas');
+  const pages = [
+    { jobs: [himalayasJob('first'), himalayasJob('expired', now / 1000)], nextCursor: 'two+/?' },
+    { jobs: [himalayasJob('first'), himalayasJob('second')], nextCursor: 'three' },
+    { jobs: [himalayasJob('third')], nextCursor: 'four' },
+  ];
+  const cursors = [];
+  const { jobs, complete, warning } = await fetchJobs(source, null, now, async (url, options) => {
+    const request = new URL(url);
+    assert.equal(request.origin + request.pathname, 'https://himalayas.app/jobs/api');
+    assert.equal(request.searchParams.get('limit'), '20');
+    assert.deepEqual(Object.keys(options), ['signal']);
+    cursors.push(request.searchParams.get('cursor'));
+    return pages.shift();
+  });
+  assert.deepEqual(cursors, [null, 'two+/?', 'three']);
+  assert.equal(jobs.length, 3);
+  assert.equal(jobs[0].publishedAt, now - day);
+  assert.equal(jobs[0].applyUrl, himalayasJob('first').applicationLink);
+  assert.equal(jobs[0].sourceUrl, himalayasJob('first').guid);
+  assert.equal(complete, false);
+  assert.equal(warning, undefined);
+  assert.deepEqual(filterJobs(jobs, {}, now + day), []);
+  assert.deepEqual(createIndex({ jobs }, now + day).snapshot({}).jobs, []);
+});
+
+test('Himalayas keeps earlier results when a later page fails or repeats its cursor', async () => {
+  const source = feeds.find(feed => feed.type === 'himalayas');
+  for (const [nextPage, expected] of [
+    [() => { throw new Error('HTTP 429'); }, 'HTTP 429'],
+    [() => ({ jobs: [], nextCursor: 'repeat' }), 'Invalid Himalayas pagination cursor'],
+  ]) {
+    const { jobs, warning } = await fetchJobs(source, null, now, async url =>
+      new URL(url).searchParams.has('cursor') ? nextPage() :
+        { jobs: [himalayasJob('first')], nextCursor: 'repeat' });
+    assert.equal(jobs.length, 1);
+    assert.equal(warning, 'Later pages unavailable: ' + expected);
+  }
+  await assert.rejects(fetchJobs(source, null, now, async () => { throw new Error('Offline'); }), /Offline/);
 });
 
 test('Workday pagination makes bounded POST queries and preserves each job URL', async () => {

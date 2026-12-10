@@ -1,3 +1,5 @@
+import { parsePythonOrgFeed } from './career-ops/pythonorg.js';
+import { fetchHimalayas, himalayasRows } from './himalayas.js';
 import { cleanText, normalise, publicLink } from '../../logic/search.js';
 
 const join = parts => parts.filter(Boolean).join(', ');
@@ -43,11 +45,7 @@ const adapters = {
     id: j.externalPath, title: j.title, location: j.locationsText,
     url: j.externalPath?.startsWith('/job/') ? s.origin + j.externalPath : '',
   })),
-  himalayas: data => array(data.jobs).map(j => ({
-    id: j.guid, title: j.title, company: j.companyName, url: publicLink(j.guid) || j.applicationLink,
-    applyUrl: j.applicationLink, location: list(j.locationRestrictions), description: j.description,
-    date: j.pubDate, arrangement: 'Remote', schedule: j.employmentType,
-  })),
+  himalayas: himalayasRows,
   remoteok: data => array(data).filter(j => !j.legal).map(j => ({
     id: j.id, title: j.position, company: j.company, url: j.url, applyUrl: j.apply_url,
     location: j.location, date: j.date, description: j.description, arrangement: 'Remote',
@@ -64,14 +62,17 @@ const adapters = {
 
 function rss(text, source) {
   if (!/<channel\b/i.test(text) || !/<\/channel>/i.test(text)) throw new Error('Invalid feed');
+  if (source.type === 'python') {
+    const jobs = parsePythonOrgFeed(text);
+    if (!jobs.length && /<item\b/i.test(text)) throw new Error('Invalid Python.org job records');
+    return jobs.map(job => ({ ...job, date: job.postedAt }));
+  }
   return (text.match(/<item\b[^>]*>[\s\S]*?<\/item>/gi) || []).map(item => {
     const get = tag => (item.match(new RegExp('<' + tag + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + tag + '>', 'i'))?.[1] || '')
       .trim().replace(/^<!\[CDATA\[([\s\S]*)\]\]>$/, '$1');
     const heading = cleanText(get('title'));
-    const python = source.type === 'python';
-    const pos = python ? heading.lastIndexOf(',') : heading.indexOf(':');
-    const parts = [heading.slice(0, pos), heading.slice(pos + 1)];
-    return { title: pos < 0 ? heading : parts[python ? 0 : 1], company: pos < 0 ? '' : parts[python ? 1 : 0],
+    const pos = heading.indexOf(':');
+    return { title: pos < 0 ? heading : heading.slice(pos + 1), company: pos < 0 ? '' : heading.slice(0, pos),
       location: get('region'), url: get('link') || get('guid'), date: get('pubDate'), description: get('description') };
   });
 }
@@ -118,6 +119,7 @@ export async function request(url, { signal, asText = false, body, timeout = 120
 }
 
 export async function fetchJobs(source, signal, now, read = request) {
+  if (source.type === 'himalayas') return fetchHimalayas(source, signal, now, read, parseJobs);
   const asText = ['python', 'wwr', 'icims'].includes(source.type);
   if (source.type === 'workday') {
     const jobs = [];

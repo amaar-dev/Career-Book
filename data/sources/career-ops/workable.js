@@ -131,7 +131,8 @@ export function resolveWorkableSlug(entry) {
   }
   if (parsed.protocol !== 'https:') return null;
   if (parsed.hostname !== 'apply.workable.com') return null;
-  const slug = parsed.pathname.split('/').filter(Boolean)[0];
+  const [slug, posting] = parsed.pathname.split('/').filter(Boolean);
+  if (slug === 'j' && posting) return null;
   if (!slug || !SLUG_RE.test(slug)) return null;
   return slug;
 }
