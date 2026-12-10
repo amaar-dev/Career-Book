@@ -1,57 +1,66 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, TextInput, View } from 'react-native';
 import ActionButton from '../components/ActionButton';
+import { Heart, openPosting } from '../components/VacancyCard';
 import Screen from '../components/Screen';
-import showPreviewAlert from '../previewAlert';
-import { ui } from '../theme';
+import { place, postingDate, samePosting } from '../logic/search';
+import { colors, ui } from '../theme';
 
-export default function JobDetailsScreen({ job, openPreparation }) {
-  function previewDraft() {
-    showPreviewAlert('Save as draft', 'In the full app, this adds the selected job to Draft Applications so you can return to it.');
-  }
-
-  function previewApplied() {
-    showPreviewAlert('Mark as applied', 'After you submit to the employer, this records the application under Applied in Application Tracker.');
-  }
-
+export default function JobDetailsScreen({ job, openPreparation, search, onMarkApplied, onViewSubmission }) {
+  const saved = search.saved.find(item => samePosting(item, job));
   const footer = (
     <>
-      <ActionButton primary label="Prepare application" onPress={() => openPreparation(job.id)} />
-      <View style={styles.actions}>
-        <ActionButton style={styles.half} label="Save as draft" onPress={previewDraft} />
-        <ActionButton style={styles.half} label="Mark as applied" onPress={previewApplied} />
-      </View>
+      {Boolean(job.sourceUrl) && (
+        <ActionButton primary label="Open posting ↗" onPress={() => openPosting(job)} />
+      )}
+      {onViewSubmission
+        ? <ActionButton label="View application" onPress={onViewSubmission} />
+        : <>
+            <ActionButton primary={!job.sourceUrl} label="Prepare application" onPress={() => openPreparation(job)} />
+            {onMarkApplied && <ActionButton label="Mark as applied" onPress={onMarkApplied} />}
+          </>}
     </>
   );
-
   return (
-    <Screen title="Job details" context="Sample vacancy" footer={footer}>
+    <Screen title="Job details" context={job.sourceUrl ? job.source : 'Sample vacancy'} footer={footer}>
       <View style={ui.panel}>
-        <Text style={ui.eyebrow}>{job.company}</Text>
+        <View style={ui.row}>
+          <Text style={[ui.eyebrow, styles.grow]}>{job.company}</Text>
+          <Heart job={job} saved={Boolean(saved)} toggle={search.toggle} />
+        </View>
         <Text style={ui.heading}>{job.title}</Text>
-        <Text style={ui.body}>{job.location}, {job.arrangement}, {job.schedule}</Text>
-        <Text style={ui.body}>Source: {job.source}</Text>
-        <Text style={ui.body}>Salary: Not provided</Text>
+        <Text style={ui.body}>{[place(job), job.schedule].filter(Boolean).join(' · ')}</Text>
+        <Text style={ui.body}>{job.publishedAt ? 'Posted ' + postingDate(job.publishedAt) : 'Posting date unavailable'}</Text>
+        {Boolean(job.applyUrl && job.applyUrl !== job.sourceUrl) && (
+          <ActionButton label="Open application ↗" onPress={() => openPosting({ sourceUrl: job.applyUrl })} />
+        )}
       </View>
+      {Boolean(search.warning) && <Text style={ui.body}>{search.warning}</Text>}
+      {saved && (
+        <View style={ui.group}>
+          <Text style={ui.strong}>Saved {postingDate(saved.savedAt)}</Text>
+          <TextInput multiline accessibilityLabel="Notes for this job" value={saved.notes}
+            placeholder="Why save this job?" placeholderTextColor={colors.muted}
+            onChangeText={notes => search.note(job, notes)} maxLength={1200} style={styles.note} />
+        </View>
+      )}
       <View style={ui.group}>
         <Text style={ui.heading}>About the role</Text>
-        <Text style={ui.body}>{job.description}</Text>
+        <Text style={ui.body}>{job.description || 'Open the original posting for the full description and requirements.'}</Text>
+        {Boolean(job.sourceUrl && job.description) && <Text style={styles.caption}>Preview only. Check the original posting for full details and availability.</Text>}
       </View>
-      <View style={ui.group}>
-        <Text style={ui.heading}>What to prepare</Text>
-        <Text style={ui.body}>{job.requirements}</Text>
-      </View>
-      {!job.bookmarked && (
-        <ActionButton
-          label="Bookmark job"
-          onPress={() => showPreviewAlert('Bookmark job', 'This would add the vacancy to Saved Jobs.')}
-        />
+      {Boolean(job.requirements) && (
+        <View style={ui.group}>
+          <Text style={ui.heading}>What to prepare</Text>
+          <Text style={ui.body}>{job.requirements}</Text>
+        </View>
       )}
     </Screen>
   );
 }
-
 const styles = StyleSheet.create({
-  actions: { ...ui.row, alignItems: 'stretch' },
-  half: { flex: 1 },
+  grow: { flex: 1 },
+  note: { ...ui.body, color: colors.text, textAlignVertical: 'top', backgroundColor: colors.surface,
+    minHeight: 80, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.border },
+  caption: { ...ui.body, fontSize: 13 },
 });
