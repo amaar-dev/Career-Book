@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import VacancyCard from '../components/VacancyCard';
+import JobSources from '../components/JobSources';
+import { CACHE_REFRESH_MS } from '../logic/refreshPolicy';
 import SearchFilters from '../components/SearchFilters';
 import { filterJobs, samePosting } from '../logic/search';
 import { colors, ui } from '../theme';
@@ -11,10 +13,11 @@ function ScanSummary({ search }) {
   if (sample) return <Text style={styles.small}>Example jobs only. Dates and companies are fictional.</Text>;
   const failed = p?.failed.length || 0;
   const offline = p && !p.busy && !p.succeeded && failed > 0;
+  const staleCache = cache.lastSuccess && Date.now() - cache.lastSuccess >= CACHE_REFRESH_MS;
   const timing = cache.lastSuccess ? new Date(cache.lastSuccess).toLocaleString('en-GB', {
     day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
   }) : '';
-  let message = timing ? 'Last update ' + timing : 'Checking sources…';
+  let message = timing ? 'Last update ' + timing : 'Ready to check sources';
   if (p?.busy) message = 'Checking sources · ' + p.checked + ' checked';
   else if (p?.stopped) message = 'Stopped · ' + p.checked + ' checked';
   else if (offline) message = 'Refresh failed' + (cache.jobs.length ? ' · Showing cached jobs' : '');
@@ -27,7 +30,7 @@ function ScanSummary({ search }) {
           <Text style={styles.accent}>{p?.busy ? 'Stop' : 'Refresh ↻'}</Text>
         </Pressable>
       </View>
-      {Boolean(timing) && <Text style={styles.small}>Last successful refresh · {timing}</Text>}
+      {Boolean(timing) && <Text style={styles.small}>Last successful refresh · {timing}{staleCache ? ' · Cached results' : ''}</Text>}
       {Boolean(failed || p?.stale.length) && (
         <Pressable accessibilityRole="button" accessibilityState={{ expanded }} onPress={() => setExpanded(!expanded)} style={styles.problem}>
           <Text style={styles.accent}>{[failed && failed + ' sources unavailable', p.stale.length && p.stale.length + ' directories offline'].filter(Boolean).join(' · ')} {expanded ? '−' : '+'}</Text>
@@ -66,6 +69,7 @@ export default function SearchScreen({ search, samples, openJob }) {
           </View>
           {ready && <SearchFilters search={search} />}
           {ready && <ScanSummary search={search} />}
+          {ready && !sample && <JobSources search={search} />}
           {Boolean(warning) && <Text accessibilityRole="alert" style={styles.small}>{warning}</Text>}
           <View style={styles.line}>
             <Text style={ui.heading}>{results.length} {sample ? 'sample ' : ''}{results.length === 1 ? 'job' : 'jobs'}</Text>

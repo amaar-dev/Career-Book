@@ -1,4 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { AppState } from 'react-native';
+import { referenceSource, publicEndpoint } from '../data/sources/reference';
+import { URL } from '../data/sources/url';
+import catalog from '../data/source-catalog.json';
+import { nextRefreshAt } from './refreshPolicy';
 import employers from '../data/employers.json';
 import directories from '../data/directories.json';
 import * as storage from '../data/cache';
@@ -19,13 +24,14 @@ export default function useVacancies(active) {
   const [saved, setSaved] = useState([]);
   const [cache, setCache] = useState(emptyCache);
   const [prefs, setPrefs] = useState(initial);
+  const [customSources, setCustomSources] = useState([]);
   const [sample, setSample] = useState(false);
   const [progress, setProgress] = useState(null);
   const [warning, setWarning] = useState('');
   const running = useRef(null);
-  const firstOpen = useRef(false);
+  const lastAttempt = useRef(0);
   const current = useRef({ prefs, cache, saved });
-  current.current = { prefs, cache, saved };
+  current.current = { prefs, cache, saved, customSources };
   const storageErrors = useRef(new Set());
   const warn = message => setWarning(message);
   useEffect(() => {
@@ -40,6 +46,10 @@ export default function useVacancies(active) {
       }
     }
     Promise.all([
+      restore('sources', data => {
+        if (!Array.isArray(data)) throw Error();
+        setCustomSources(data.filter(entry => referenceSource(entry)));
+      }),
       restore('vacancies', data => {
         if (!Array.isArray(data.jobs) || !Array.isArray(data.history) || !data.jobs.every(j => j?.id && j.sourceUrl)) throw Error();
         setCache({ ...emptyCache, ...data });
@@ -65,9 +75,10 @@ export default function useVacancies(active) {
     if (!ready || running.current) return;
     const controller = new AbortController();
     running.current = controller;
+    lastAttempt.current = Date.now();
     try {
       const result = await scan({
-        employers, directories, storage, signal: controller.signal,
+        employers, directories, catalog, customSources: current.current.customSources, storage, signal: controller.signal,
         cache: current.current.cache, preferences: () => current.current.prefs,
         onUpdate: (data, stats) => {
           setCache(data);
@@ -76,7 +87,7 @@ export default function useVacancies(active) {
       });
       setCache(result.cache);
       setProgress(result.stats);
-      if (result.stats.succeeded) persist('vacancies', compact(result.cache));
+      persist('vacancies', compact(result.cache));
     } catch {
       warn('Refresh interrupted. Your previous search is still available.');
       setProgress(null);
@@ -86,11 +97,31 @@ export default function useVacancies(active) {
   }, [ready, persist]);
 
   useEffect(() => {
-    if (active && ready && !firstOpen.current) {
-      firstOpen.current = true;
-      refresh();
+    if (!ready || sample || (!active && !cache.lastSuccess)) return;
+    let timer;
+    let state = AppState.currentState || 'active';
+    function schedule() {
+      clearTimeout(timer);
+      if (state !== 'active') return;
+      const now = Date.now();
+      const due = nextRefreshAt(current.current.cache.lastSuccess, lastAttempt.current);
+      if (due <= now) {
+        refresh();
+        timer = setTimeout(schedule, 60 * 60 * 1000);
+      } else {
+        timer = setTimeout(schedule, due - now);
+      }
     }
-  }, [active, ready, refresh]);
+    schedule();
+    const subscription = AppState.addEventListener('change', next => {
+      state = next;
+      schedule();
+    });
+    return () => {
+      subscription.remove();
+      clearTimeout(timer);
+    };
+  }, [active, ready, sample, cache.lastSuccess, refresh]);
 
   function change(options) {
     const next = { ...current.current.prefs, ...options };
@@ -109,7 +140,33 @@ export default function useVacancies(active) {
     persist('saved', next);
   }
 
-  return { ready, saved, cache, prefs, sample, setSample, progress, warning, change, refresh,
+  function storeSources(next) {
+    if (storageErrors.current.has('sources')) return false;
+    current.current.customSources = next;
+    setCustomSources(next);
+    persist('sources', next);
+    return true;
+  }
+
+  function addSource(address, provider) {
+    if (!publicEndpoint(address)) return 'Enter a public HTTPS careers URL.';
+    const url = new URL(address);
+    if ([...url.searchParams.keys()].some(key =>
+      /^(?:api[-_]?key|(?:access[-_]?)?token|auth|password|secret|signature|session)$/i.test(key))) {
+      return 'Use a public link without a token or password.';
+    }
+    url.hash = '';
+    const entry = { name: url.hostname, careers_url: url.href, ...(provider ? { provider } : {}) };
+    const source = referenceSource(entry);
+    if (!source) return 'No provider recognised this URL. Check the address or enter the provider ID.';
+    const list = current.current.customSources;
+    if (list.some(item => referenceSource(item)?.key === source.key)) return 'This source is already added.';
+    if (!storeSources([source.entry, ...list])) return 'Storage is unavailable. Reopen the app and try again.';
+    return '';
+  }
+
+  return { ready, saved, cache, prefs, customSources, addSource,
+    removeSource: entry => storeSources(current.current.customSources.filter(item => item !== entry)), sample, setSample, progress, warning, change, refresh,
     reset: () => change(initial), stop: () => running.current?.abort(),
     toggle: job => storeSaved(toggleSaved(current.current.saved, job)),
     note: (job, notes) => storeSaved(current.current.saved.map(item => samePosting(item, job) ? { ...item, notes } : item)),

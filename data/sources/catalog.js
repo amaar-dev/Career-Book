@@ -1,14 +1,14 @@
 import { directoryBoard, directoryUrl, identify } from './boards.js';
 import { request } from './providers.js';
+import { CACHE_REFRESH_MS } from '../../logic/refreshPolicy.js';
 
-export const DAY = 24 * 60 * 60 * 1000;
 const RATE_LIMIT = 60 * 60 * 1000;
 
 export async function loadDirectory(type, fallback, storage, signal, now, read = request) {
   const key = 'directory-' + type;
   let cached;
   try { cached = await storage.readCache(key); } catch { /* Bundled directory is still available. */ }
-  if (cached && Array.isArray(cached.ids) && now - cached.at < DAY) return cached;
+  if (cached && Array.isArray(cached.ids) && now - cached.at < CACHE_REFRESH_MS) return cached;
   try {
     const data = await read(directoryUrl(type), { signal, timeout: 6500 });
     if (!Array.isArray(data)) throw new Error('Unrecognised directory');

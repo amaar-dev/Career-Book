@@ -1,0 +1,8 @@
+{
+  "local-parser": "Desktop shell and filesystem",
+  "echojobs": "Public feed retired",
+  "torre": "Public feed retired",
+  "alibaba": "Requires a cookie and CSRF flow unsupported by the app transport",
+  "dayforce": "Separate desktop Playwright scanner",
+  "interamt": "Separate desktop Playwright scanner"
+}

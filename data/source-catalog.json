@@ -1,0 +1,1245 @@
+[
+  {
+    "name": "YMCA of Greater Toronto",
+    "careers_url": "https://recruiting.ultipro.ca/YMC5001YMGT/JobBoard/7fde8f3e-7920-4d9d-8394-87bd44cc2330/",
+    "provider": "ultipro",
+    "group": "company"
+  },
+  {
+    "name": "Ivey Business School",
+    "careers_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ffe28c5e-dcff-41b8-b801-1ae1a70edb00&ccId=19000101_000001",
+    "provider": "adp-workforcenow",
+    "group": "company"
+  },
+  {
+    "name": "Anthropic",
+    "careers_url": "https://job-boards.greenhouse.io/anthropic",
+    "api": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "ByteDance",
+    "careers_url": "https://jobs.bytedance.com",
+    "keywords": [
+      "Python",
+      "Software",
+      "AI",
+      "Data",
+      "Sales",
+      "Business Development"
+    ],
+    "provider": "feishu-jobs",
+    "group": "company"
+  },
+  {
+    "name": "DeepSeek",
+    "careers_url": "https://app.mokahr.com/social-recruitment/high-flyer/140576",
+    "keywords": [
+      "Python",
+      "Software",
+      "AI",
+      "Data",
+      "Sales",
+      "Business Development"
+    ],
+    "provider": "mokahr",
+    "group": "company"
+  },
+  {
+    "name": "PolyAI",
+    "careers_url": "https://job-boards.eu.greenhouse.io/polyai",
+    "api": "https://boards-api.greenhouse.io/v1/boards/polyai/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Parloa",
+    "careers_url": "https://job-boards.eu.greenhouse.io/parloa",
+    "api": "https://boards-api.greenhouse.io/v1/boards/parloa/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Intercom",
+    "careers_url": "https://job-boards.greenhouse.io/intercom",
+    "api": "https://boards-api.greenhouse.io/v1/boards/intercom/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Hume AI",
+    "careers_url": "https://job-boards.greenhouse.io/humeai",
+    "api": "https://boards-api.greenhouse.io/v1/boards/humeai/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Retool",
+    "careers_url": "https://jobs.gem.com/retool",
+    "provider": "gem",
+    "group": "company"
+  },
+  {
+    "name": "Gem",
+    "api": "https://api.gem.com/job_board/v0/gem/job_posts/",
+    "provider": "gem",
+    "group": "company"
+  },
+  {
+    "name": "Airtable",
+    "careers_url": "https://job-boards.greenhouse.io/airtable",
+    "api": "https://boards-api.greenhouse.io/v1/boards/airtable/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Vercel",
+    "careers_url": "https://job-boards.greenhouse.io/vercel",
+    "api": "https://boards-api.greenhouse.io/v1/boards/vercel/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Temporal",
+    "careers_url": "https://jobs.ashbyhq.com/temporal",
+    "provider": "ashby",
+    "group": "company"
+  },
+  {
+    "name": "Arize AI",
+    "careers_url": "https://job-boards.greenhouse.io/arizeai",
+    "api": "https://boards-api.greenhouse.io/v1/boards/arizeai/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "RunPod",
+    "careers_url": "https://jobs.ashbyhq.com/runpod",
+    "provider": "ashby",
+    "group": "company"
+  },
+  {
+    "name": "Weights & Biases (CoreWeave)",
+    "careers_url": "https://job-boards.greenhouse.io/coreweave",
+    "api": "https://boards-api.greenhouse.io/v1/boards/coreweave/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Glean",
+    "careers_url": "https://job-boards.greenhouse.io/gleanwork",
+    "api": "https://boards-api.greenhouse.io/v1/boards/gleanwork/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Speechmatics",
+    "careers_url": "https://job-boards.greenhouse.io/speechmatics",
+    "api": "https://boards-api.greenhouse.io/v1/boards/speechmatics/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Boomi",
+    "careers_url": "https://job-boards.greenhouse.io/boomilp",
+    "api": "https://boards-api.greenhouse.io/v1/boards/boomilp/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Cohere",
+    "careers_url": "https://jobs.ashbyhq.com/cohere",
+    "provider": "ashby",
+    "group": "company"
+  },
+  {
+    "name": "LangChain",
+    "careers_url": "https://jobs.ashbyhq.com/langchain",
+    "provider": "ashby",
+    "group": "company"
+  },
+  {
+    "name": "Pinecone",
+    "careers_url": "https://jobs.ashbyhq.com/pinecone",
+    "provider": "ashby",
+    "group": "company"
+  },
+  {
+    "name": "Mistral AI",
+    "careers_url": "https://jobs.lever.co/mistral",
+    "provider": "lever",
+    "group": "company"
+  },
+  {
+    "name": "Palantir",
+    "careers_url": "https://jobs.lever.co/palantir",
+    "provider": "lever",
+    "group": "company"
+  },
+  {
+    "name": "Later",
+    "careers_url": "https://job-boards.greenhouse.io/later",
+    "api": "https://boards-api.greenhouse.io/v1/boards/later/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Safari AI",
+    "careers_url": "https://job-boards.greenhouse.io/safariai",
+    "api": "https://boards-api.greenhouse.io/v1/boards/safariai/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Hootsuite",
+    "careers_url": "https://job-boards.greenhouse.io/hootsuite",
+    "api": "https://boards-api.greenhouse.io/v1/boards/hootsuite/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Klue",
+    "careers_url": "https://jobs.ashbyhq.com/klue",
+    "provider": "ashby",
+    "group": "company"
+  },
+  {
+    "name": "Glacis AI",
+    "careers_url": "https://jobs.ashbyhq.com/glacis-ai",
+    "provider": "ashby",
+    "group": "company"
+  },
+  {
+    "name": "Sanctuary AI",
+    "careers_url": "https://jobs.lever.co/sanctuary",
+    "provider": "lever",
+    "group": "company"
+  },
+  {
+    "name": "Ratehub",
+    "careers_url": "https://ratehubinc.applytojob.com/apply",
+    "provider": "jazzhr",
+    "group": "company"
+  },
+  {
+    "name": "Tinybird",
+    "careers_url": "https://jobs.lever.co/tinybird",
+    "provider": "lever",
+    "group": "company"
+  },
+  {
+    "name": "Channable",
+    "careers_url": "https://channable.recruitee.com",
+    "provider": "recruitee",
+    "group": "company"
+  },
+  {
+    "name": "Shiji Group",
+    "careers_url": "https://shijigroup.zohorecruit.com/jobs/Careers",
+    "provider": "zoho-recruit",
+    "group": "company"
+  },
+  {
+    "name": "Black Forest Labs",
+    "careers_url": "https://jobs.ashbyhq.com/black-forest-labs",
+    "provider": "ashby",
+    "group": "company"
+  },
+  {
+    "name": "Helsing",
+    "careers_url": "https://job-boards.greenhouse.io/helsing",
+    "api": "https://boards-api.greenhouse.io/v1/boards/helsing/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Celonis",
+    "careers_url": "https://job-boards.greenhouse.io/celonis",
+    "api": "https://boards-api.greenhouse.io/v1/boards/celonis/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Contentful",
+    "careers_url": "https://job-boards.greenhouse.io/contentful",
+    "api": "https://boards-api.greenhouse.io/v1/boards/contentful/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "GetYourGuide",
+    "careers_url": "https://job-boards.greenhouse.io/getyourguide",
+    "api": "https://boards-api.greenhouse.io/v1/boards/getyourguide/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "HelloFresh",
+    "careers_url": "https://job-boards.greenhouse.io/hellofresh",
+    "api": "https://boards-api.greenhouse.io/v1/boards/hellofresh/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Allianz",
+    "careers_url": "https://careers.allianz.com",
+    "provider": "phenom",
+    "group": "company"
+  },
+  {
+    "name": "N26",
+    "careers_url": "https://job-boards.greenhouse.io/n26",
+    "api": "https://boards-api.greenhouse.io/v1/boards/n26/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Trade Republic",
+    "careers_url": "https://job-boards.greenhouse.io/traderepublicbank",
+    "api": "https://boards-api.greenhouse.io/v1/boards/traderepublicbank/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "SumUp",
+    "careers_url": "https://job-boards.greenhouse.io/sumup",
+    "api": "https://boards-api.greenhouse.io/v1/boards/sumup/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Qonto",
+    "careers_url": "https://jobs.lever.co/qonto",
+    "provider": "lever",
+    "group": "company"
+  },
+  {
+    "name": "Forto",
+    "careers_url": "https://jobs.ashbyhq.com/forto",
+    "provider": "ashby",
+    "group": "company"
+  },
+  {
+    "name": "Nortal",
+    "careers_url": "https://careers-en-nortal.icims.com/jobs/search?ss=1",
+    "provider": "icims",
+    "group": "company"
+  },
+  {
+    "name": "Scandit",
+    "careers_url": "https://job-boards.greenhouse.io/scandit",
+    "api": "https://boards-api.greenhouse.io/v1/boards/scandit/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Pigment",
+    "careers_url": "https://jobs.lever.co/pigment",
+    "provider": "lever",
+    "group": "company"
+  },
+  {
+    "name": "Diabolocom",
+    "careers_url": "https://jobs.eu.lever.co/diabolocom",
+    "provider": "lever",
+    "group": "company"
+  },
+  {
+    "name": "Wayve",
+    "careers_url": "https://jobs.ashbyhq.com/wayve",
+    "provider": "ashby",
+    "group": "company"
+  },
+  {
+    "name": "Isomorphic Labs",
+    "careers_url": "https://job-boards.greenhouse.io/isomorphiclabs",
+    "api": "https://boards-api.greenhouse.io/v1/boards/isomorphiclabs/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "PhysicsX",
+    "careers_url": "https://job-boards.greenhouse.io/physicsx",
+    "api": "https://boards-api.greenhouse.io/v1/boards/physicsx/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Stability AI",
+    "careers_url": "https://job-boards.greenhouse.io/stabilityai",
+    "api": "https://boards-api.greenhouse.io/v1/boards/stabilityai/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Spotify",
+    "careers_url": "https://jobs.lever.co/spotify",
+    "provider": "lever",
+    "group": "company"
+  },
+  {
+    "name": "Bolt",
+    "careers_url": "https://jobs.ashbyhq.com/bolt",
+    "provider": "ashby",
+    "group": "company"
+  },
+  {
+    "name": "BMW Group",
+    "careers_url": "https://jobs.bmwgroup.com",
+    "provider": "successfactors",
+    "api": "https://jobs.bmwgroup.com",
+    "group": "company"
+  },
+  {
+    "name": "CARIAD (Volkswagen)",
+    "careers_url": "https://jobs.volkswagen-group.com/cariad",
+    "provider": "successfactors",
+    "api": "https://jobs.volkswagen-group.com",
+    "group": "company"
+  },
+  {
+    "name": "Mollie",
+    "careers_url": "https://jobs.ashbyhq.com/mollie",
+    "provider": "ashby",
+    "group": "company"
+  },
+  {
+    "name": "Hotjar",
+    "careers_url": "https://jobs.lever.co/contentsquare",
+    "provider": "lever",
+    "group": "company"
+  },
+  {
+    "name": "Toggl",
+    "careers_url": "https://apply.workable.com/toggl",
+    "provider": "workable",
+    "group": "company"
+  },
+  {
+    "name": "Doist",
+    "careers_url": "https://apply.workable.com/doist",
+    "provider": "workable",
+    "group": "company"
+  },
+  {
+    "name": "Templafy",
+    "careers_url": "https://job-boards.greenhouse.io/templafy",
+    "api": "https://boards-api.greenhouse.io/v1/boards/templafy/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Amplemarket",
+    "careers_url": "https://job-boards.greenhouse.io/amplemarket",
+    "api": "https://boards-api.greenhouse.io/v1/boards/amplemarket/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Runway",
+    "careers_url": "https://job-boards.greenhouse.io/runwayml",
+    "api": "https://boards-api.greenhouse.io/v1/boards/runwayml/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Hightouch",
+    "careers_url": "https://job-boards.greenhouse.io/hightouch",
+    "api": "https://boards-api.greenhouse.io/v1/boards/hightouch/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "PlanetScale",
+    "careers_url": "https://job-boards.greenhouse.io/planetscale",
+    "api": "https://boards-api.greenhouse.io/v1/boards/planetscale/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Moniepoint",
+    "careers_url": "https://job-boards.greenhouse.io/moniepoint",
+    "api": "https://boards-api.greenhouse.io/v1/boards/moniepoint/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Jumia",
+    "careers_url": "https://job-boards.greenhouse.io/jumia",
+    "api": "https://boards-api.greenhouse.io/v1/boards/jumia/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Andela",
+    "careers_url": "https://jobs.ashbyhq.com/andela",
+    "api": "https://api.ashbyhq.com/posting-api/job-board/andela",
+    "provider": "ashby",
+    "group": "company"
+  },
+  {
+    "name": "Nubank",
+    "careers_url": "https://jobs.ashbyhq.com/nubank",
+    "provider": "ashby",
+    "group": "company"
+  },
+  {
+    "name": "Clara",
+    "careers_url": "https://job-boards.greenhouse.io/clara",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "dLocal",
+    "careers_url": "https://jobs.lever.co/dlocal",
+    "provider": "lever",
+    "group": "company"
+  },
+  {
+    "name": "EBANX",
+    "careers_url": "https://job-boards.greenhouse.io/ebanx",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Yuno",
+    "careers_url": "https://jobs.lever.co/yuno",
+    "provider": "lever",
+    "group": "company"
+  },
+  {
+    "name": "Addi",
+    "careers_url": "https://jobs.ashbyhq.com/addi",
+    "provider": "ashby",
+    "group": "company"
+  },
+  {
+    "name": "Platzi",
+    "careers_url": "https://apply.workable.com/platzi",
+    "provider": "workable",
+    "group": "company"
+  },
+  {
+    "name": "Deuna",
+    "careers_url": "https://jobs.lever.co/deuna",
+    "provider": "lever",
+    "group": "company"
+  },
+  {
+    "name": "Cobre",
+    "careers_url": "https://job-boards.greenhouse.io/cobre",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Simetrik",
+    "careers_url": "https://jobs.ashbyhq.com/simetrik",
+    "provider": "ashby",
+    "group": "company"
+  },
+  {
+    "name": "Huntress",
+    "careers_url": "https://job-boards.greenhouse.io/huntress",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Sophos",
+    "careers_url": "https://jobs.lever.co/sophos",
+    "provider": "lever",
+    "group": "company"
+  },
+  {
+    "name": "Wiz",
+    "careers_url": "https://job-boards.greenhouse.io/wizinc",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Abnormal Security",
+    "careers_url": "https://job-boards.greenhouse.io/abnormalsecurity",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "1Password",
+    "careers_url": "https://jobs.ashbyhq.com/1password",
+    "provider": "ashby",
+    "group": "company"
+  },
+  {
+    "name": "Chainguard",
+    "careers_url": "https://job-boards.greenhouse.io/chainguard",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Semgrep",
+    "careers_url": "https://jobs.ashbyhq.com/semgrep",
+    "provider": "ashby",
+    "group": "company"
+  },
+  {
+    "name": "Bishop Fox",
+    "careers_url": "https://job-boards.greenhouse.io/bishopfox",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Praetorian",
+    "careers_url": "https://job-boards.greenhouse.io/praetorian",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Coalfire",
+    "careers_url": "https://jobs.lever.co/coalfire",
+    "provider": "lever",
+    "group": "company"
+  },
+  {
+    "name": "Bugcrowd",
+    "careers_url": "https://job-boards.greenhouse.io/bugcrowd",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "HackerOne",
+    "careers_url": "https://jobs.ashbyhq.com/hackerone",
+    "provider": "ashby",
+    "group": "company"
+  },
+  {
+    "name": "Clark College (Faculty)",
+    "careers_url": "https://www.schooljobs.com/careers/clarkcollege/facultypositions",
+    "provider": "neogov",
+    "group": "company"
+  },
+  {
+    "name": "Vancouver Public Schools",
+    "careers_url": "https://vansd.schoolspring.com/",
+    "provider": "schoolspring",
+    "group": "company"
+  },
+  {
+    "name": "Ridgefield School District",
+    "careers_url": "https://jobs.redroverk12.com/org/1651",
+    "provider": "redrover",
+    "group": "company"
+  },
+  {
+    "name": "Camas School District",
+    "careers_url": "https://www.applitrack.com/camas/onlineapp/default.aspx?all=1",
+    "provider": "applitrack",
+    "group": "company"
+  },
+  {
+    "name": "The University of Hong Kong",
+    "careers_url": "https://careers.pageuppeople.com/932/cw/en/listing/",
+    "provider": "pageup",
+    "group": "company"
+  },
+  {
+    "name": "Bank of China (Hong Kong)",
+    "careers_url": "https://careers.pageuppeople.com/798/cw/en/listing/",
+    "provider": "pageup",
+    "group": "company"
+  },
+  {
+    "name": "Oklahoma State University",
+    "careers_url": "https://careers.pageuppeople.com/1216/cw/en-us/listing/",
+    "provider": "pageup",
+    "group": "company"
+  },
+  {
+    "name": "Devsinc",
+    "careers_url": "https://apply.workable.com/devsinc-17/",
+    "api": "https://apply.workable.com/api/v1/widget/accounts/devsinc-17",
+    "provider": "workable",
+    "group": "company"
+  },
+  {
+    "name": "Motive",
+    "careers_url": "https://job-boards.greenhouse.io/gomotive",
+    "api": "https://boards-api.greenhouse.io/v1/boards/gomotive/jobs",
+    "provider": "greenhouse",
+    "group": "company"
+  },
+  {
+    "name": "Telegram @jobforjunior",
+    "provider": "telegram-channel",
+    "channel": "jobforjunior",
+    "since_days": 14,
+    "group": "board"
+  },
+  {
+    "name": "SolidJobs IT",
+    "careers_url": "https://solid.jobs/public-api/offers/it?campaign=career-ops",
+    "provider": "solidjobs",
+    "group": "board"
+  },
+  {
+    "name": "SolidJobs Engineering",
+    "careers_url": "https://solid.jobs/public-api/offers/engineering?campaign=career-ops",
+    "provider": "solidjobs",
+    "group": "board"
+  },
+  {
+    "name": "SolidJobs Marketing",
+    "careers_url": "https://solid.jobs/public-api/offers/marketing?campaign=career-ops",
+    "provider": "solidjobs",
+    "group": "board"
+  },
+  {
+    "name": "SolidJobs Sales",
+    "careers_url": "https://solid.jobs/public-api/offers/sales?campaign=career-ops",
+    "provider": "solidjobs",
+    "group": "board"
+  },
+  {
+    "name": "SolidJobs HR",
+    "careers_url": "https://solid.jobs/public-api/offers/hr?campaign=career-ops",
+    "provider": "solidjobs",
+    "group": "board"
+  },
+  {
+    "name": "SolidJobs Logistics",
+    "careers_url": "https://solid.jobs/public-api/offers/logistics?campaign=career-ops",
+    "provider": "solidjobs",
+    "group": "board"
+  },
+  {
+    "name": "SolidJobs Finances",
+    "careers_url": "https://solid.jobs/public-api/offers/finances?campaign=career-ops",
+    "provider": "solidjobs",
+    "group": "board"
+  },
+  {
+    "name": "SolidJobs Other",
+    "careers_url": "https://solid.jobs/public-api/offers/other?campaign=career-ops",
+    "provider": "solidjobs",
+    "group": "board"
+  },
+  {
+    "name": "JustJoin.it",
+    "careers_url": "https://justjoin.it/job-offers/all-locations",
+    "provider": "justjoin",
+    "group": "board"
+  },
+  {
+    "name": "NoFluffJobs",
+    "careers_url": "https://nofluffjobs.com/pl",
+    "provider": "nofluffjobs",
+    "group": "board"
+  },
+  {
+    "name": "Jobstreet Indonesia",
+    "provider": "jobstreet",
+    "api": "https://id.jobstreet.com/api/jobsearch/v5/search",
+    "siteKey": "ID-Main",
+    "searchKeywords": "data scientist",
+    "searchLocation": "Jakarta",
+    "pageSize": 30,
+    "group": "board"
+  },
+  {
+    "name": "Kalibrr Indonesia",
+    "provider": "kalibrr",
+    "api": "https://www.kalibrr.com/kjs/job_board/search",
+    "searchKeywords": "engineer",
+    "pageSize": 100,
+    "max_pages": 20,
+    "group": "board"
+  },
+  {
+    "name": "Tech in Asia",
+    "provider": "techinasia",
+    "max_pages": 5,
+    "group": "board"
+  },
+  {
+    "name": "Glints Indonesia",
+    "provider": "glints",
+    "api": "https://glints.com/api/v2-alc/graphql",
+    "searchKeywords": "data scientist",
+    "pageSize": 30,
+    "group": "board"
+  },
+  {
+    "name": "b2venture (portfolio)",
+    "careers_url": "https://jobs.b2venture.vc/jobs",
+    "provider": "getro",
+    "group": "board"
+  },
+  {
+    "name": "Cherry Ventures (portfolio)",
+    "careers_url": "https://talent.cherry.vc/jobs",
+    "provider": "getro",
+    "group": "board"
+  },
+  {
+    "name": "Atomico (portfolio)",
+    "careers_url": "https://careers.atomico.com/jobs",
+    "provider": "getro",
+    "group": "board"
+  },
+  {
+    "name": "Earlybird Venture Capital (portfolio)",
+    "careers_url": "https://jobs.earlybird.com/jobs",
+    "provider": "getro",
+    "group": "board"
+  },
+  {
+    "name": "Speedinvest (portfolio)",
+    "careers_url": "https://careers.speedinvest.com/jobs",
+    "provider": "getro",
+    "group": "board"
+  },
+  {
+    "name": "HV Capital (portfolio)",
+    "careers_url": "https://hv.getro.com/jobs",
+    "provider": "getro",
+    "group": "board"
+  },
+  {
+    "name": "Point Nine (portfolio)",
+    "careers_url": "https://jobs.pointnine.com/jobs",
+    "provider": "getro",
+    "group": "board"
+  },
+  {
+    "name": "Insight Partners (portfolio)",
+    "careers_url": "https://jobs.insightpartners.com/jobs",
+    "provider": "getro",
+    "group": "board"
+  },
+  {
+    "name": "Invest Ottawa — TechJobFinder",
+    "careers_url": "https://techjobfinder.investottawa.ca/jobs",
+    "provider": "getro",
+    "group": "board"
+  },
+  {
+    "name": "Founderful (portfolio)",
+    "careers_url": "https://jobs.founderful.com/jobs",
+    "provider": "consider",
+    "consider_board": "wingman",
+    "group": "board"
+  },
+  {
+    "name": "joinup.ch",
+    "careers_url": "https://joinup.ch/browse/jobs",
+    "provider": "joinup",
+    "group": "board"
+  },
+  {
+    "name": "Python.org Jobs",
+    "provider": "pythonorg",
+    "careers_url": "https://www.python.org/jobs/",
+    "group": "board"
+  },
+  {
+    "name": "Computrabajo Colombia",
+    "careers_url": "https://co.computrabajo.com/trabajo-de-sistemas",
+    "provider": "computrabajo",
+    "group": "board"
+  },
+  {
+    "name": "Magneto365 Tecnologia",
+    "careers_url": "https://www.magneto365.com/co/trabajos/buscar/tecnologia",
+    "provider": "magneto",
+    "group": "board"
+  },
+  {
+    "name": "RemoteOK",
+    "provider": "remoteok",
+    "careers_url": "https://remoteok.com/api",
+    "group": "board"
+  },
+  {
+    "name": "Remotive",
+    "provider": "remotive",
+    "careers_url": "https://remotive.com/api/remote-jobs",
+    "group": "board"
+  },
+  {
+    "name": "We Work Remotely",
+    "provider": "weworkremotely",
+    "careers_url": "https://weworkremotely.com/remote-jobs.rss",
+    "group": "board"
+  },
+  {
+    "name": "Himalayas",
+    "provider": "himalayas",
+    "careers_url": "https://himalayas.app/jobs/api?limit=20",
+    "group": "board"
+  },
+  {
+    "name": "Jobicy",
+    "provider": "jobicy",
+    "careers_url": "https://jobicy.com/api/v2/remote-jobs?count=50",
+    "group": "board"
+  },
+  {
+    "provider": "4dayweek",
+    "name": "4 Day Week",
+    "group": "board"
+  },
+  {
+    "provider": "a16z-speedrun-talent",
+    "name": "a16z Speedrun",
+    "group": "board"
+  },
+  {
+    "provider": "agentic-jobs",
+    "name": "Agentic Engineering Jobs",
+    "group": "board"
+  },
+  {
+    "provider": "amazon",
+    "name": "Amazon",
+    "group": "board"
+  },
+  {
+    "provider": "atlassian",
+    "name": "Atlassian",
+    "group": "board"
+  },
+  {
+    "provider": "bwi",
+    "name": "BWI",
+    "group": "board"
+  },
+  {
+    "provider": "careerviet",
+    "name": "Careerviet",
+    "group": "board"
+  },
+  {
+    "provider": "cryptocurrencyjobs",
+    "name": "Cryptocurrencyjobs",
+    "group": "board"
+  },
+  {
+    "provider": "dassault",
+    "name": "Dassault",
+    "group": "board"
+  },
+  {
+    "provider": "flowxtra",
+    "name": "Flowxtra",
+    "group": "board"
+  },
+  {
+    "provider": "garena",
+    "name": "Garena",
+    "group": "board"
+  },
+  {
+    "provider": "generalist-world",
+    "name": "Generalist-world",
+    "group": "board"
+  },
+  {
+    "provider": "getonbrd",
+    "name": "Get on Board",
+    "group": "board"
+  },
+  {
+    "provider": "google",
+    "name": "Google",
+    "group": "board"
+  },
+  {
+    "provider": "gupy",
+    "name": "Gupy",
+    "group": "board",
+    "gupy": {
+      "keywords": [
+        "Desenvolvedor"
+      ]
+    }
+  },
+  {
+    "provider": "hackernews",
+    "name": "Hacker News",
+    "group": "board"
+  },
+  {
+    "provider": "higheredjobs",
+    "name": "HigherEdJobs",
+    "group": "board"
+  },
+  {
+    "provider": "ibm",
+    "name": "Ibm",
+    "group": "board"
+  },
+  {
+    "provider": "itviec",
+    "name": "ITviec",
+    "group": "board"
+  },
+  {
+    "provider": "jobbankca",
+    "name": "Job Bank Canada",
+    "group": "board",
+    "jobbankca": {
+      "keywords": [
+        "software developer"
+      ]
+    }
+  },
+  {
+    "provider": "jobspresso",
+    "name": "Jobspresso",
+    "group": "board"
+  },
+  {
+    "provider": "landingjobs",
+    "name": "Landing.Jobs",
+    "group": "board"
+  },
+  {
+    "provider": "larajobs",
+    "name": "LaraJobs",
+    "group": "board"
+  },
+  {
+    "provider": "manfred",
+    "name": "Manfred",
+    "group": "board"
+  },
+  {
+    "provider": "meituan",
+    "name": "Meituan",
+    "group": "board"
+  },
+  {
+    "provider": "mycareersfuture",
+    "name": "MyCareersFuture",
+    "group": "board",
+    "mycareersfuture": {
+      "keywords": [
+        "software engineer"
+      ]
+    }
+  },
+  {
+    "provider": "nodesk",
+    "name": "Nodesk",
+    "group": "board"
+  },
+  {
+    "provider": "platsbanken",
+    "name": "Platsbanken",
+    "group": "board",
+    "platsbanken": {
+      "keywords": [
+        "Systemutvecklare"
+      ]
+    }
+  },
+  {
+    "provider": "remotli",
+    "name": "Remotli",
+    "group": "board"
+  },
+  {
+    "provider": "senjob",
+    "name": "Senjob",
+    "group": "board"
+  },
+  {
+    "provider": "startup-jobs",
+    "name": "Startup Jobs",
+    "group": "board"
+  },
+  {
+    "provider": "tencent",
+    "name": "Tencent",
+    "group": "board"
+  },
+  {
+    "provider": "thehub",
+    "name": "The Hub",
+    "group": "board"
+  },
+  {
+    "provider": "themuse",
+    "name": "The Muse",
+    "group": "board"
+  },
+  {
+    "provider": "workingnomads",
+    "name": "Working Nomads",
+    "group": "board"
+  },
+  {
+    "provider": "wttj",
+    "name": "Welcome to the Jungle",
+    "group": "board",
+    "wttj": {
+      "queries": [
+        "software engineer"
+      ]
+    }
+  },
+  {
+    "provider": "yourator",
+    "name": "Yourator",
+    "group": "board"
+  },
+  {
+    "provider": "avature",
+    "name": "Avature",
+    "careers_url": "https://careers.avature.net/en_US/main/SearchJobs/",
+    "group": "company"
+  },
+  {
+    "provider": "beesite",
+    "name": "Mercedes-Benz",
+    "careers_url": "https://jobs.mercedes-benz.com/",
+    "group": "company",
+    "api": "https://mercedes-benz-beesite-production-gjb.app.beesite.de"
+  },
+  {
+    "provider": "bamboohr",
+    "name": "Charity Navigator",
+    "careers_url": "https://charitynavigator.bamboohr.com/careers",
+    "group": "company"
+  },
+  {
+    "provider": "breezy",
+    "name": "New Incentives",
+    "careers_url": "https://new-incentives.breezy.hr/",
+    "group": "company"
+  },
+  {
+    "provider": "csod",
+    "name": "OHB",
+    "careers_url": "https://career-ohb.csod.com/ux/ats/careersite/4/home?c=career-ohb",
+    "group": "company"
+  },
+  {
+    "provider": "deutschebahn",
+    "name": "Deutsche Bahn",
+    "careers_url": "https://db.jobs/service/search/de-de/5441588",
+    "group": "company"
+  },
+  {
+    "provider": "hecklerkoch",
+    "name": "Heckler & Koch",
+    "careers_url": "https://www.heckler-koch.com/de/Karriere/Stellenangebote",
+    "group": "company"
+  },
+  {
+    "provider": "hiringroom",
+    "name": "Grow UP HR",
+    "careers_url": "https://growuphr.hiringroom.com/jobs",
+    "group": "company"
+  },
+  {
+    "provider": "jobvite",
+    "name": "Tyler Technologies",
+    "careers_url": "https://jobs.jobvite.com/tylertech",
+    "group": "company"
+  },
+  {
+    "provider": "oraclecloud",
+    "name": "JPMorgan Chase",
+    "careers_url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1002/jobs",
+    "group": "company"
+  },
+  {
+    "provider": "pinpoint",
+    "name": "Work With Us",
+    "careers_url": "https://workwithus.pinpointhq.com/",
+    "group": "company"
+  },
+  {
+    "provider": "prevueaps",
+    "name": "Toyota Boshoku Canada",
+    "careers_url": "https://tbca.prevueaps.ca/jobs/",
+    "group": "company"
+  },
+  {
+    "provider": "radancy",
+    "name": "Munich Re",
+    "careers_url": "https://careers.munichre.com/en/search-jobs",
+    "group": "company"
+  },
+  {
+    "provider": "rheinmetall",
+    "name": "Rheinmetall",
+    "careers_url": "https://www.rheinmetall.com/en/career/vacancies",
+    "group": "company"
+  },
+  {
+    "provider": "smartrecruiters",
+    "name": "Continental",
+    "careers_url": "https://careers.smartrecruiters.com/Continental",
+    "group": "company"
+  },
+  {
+    "provider": "softgarden",
+    "name": "RENK Group",
+    "careers_url": "https://renk-group.softgarden.io/de/widgets/jobs",
+    "group": "company"
+  },
+  {
+    "provider": "teamtailor",
+    "name": "Podimo",
+    "careers_url": "https://podimo.teamtailor.com/jobs",
+    "group": "company"
+  },
+  {
+    "provider": "tkms",
+    "name": "TKMS",
+    "careers_url": "https://jobs.tkmsgroup.com/en",
+    "group": "company"
+  },
+  {
+    "provider": "workday",
+    "name": "NVIDIA",
+    "careers_url": "https://nvidia.wd5.myworkdayjobs.com/nvidiaexternalcareersite",
+    "group": "company"
+  },
+  {
+    "provider": "arbeitsagentur",
+    "name": "Bundesagentur für Arbeit",
+    "arbeitsagentur": {
+      "keywords": [
+        "Softwareentwickler"
+      ]
+    },
+    "group": "board"
+  },
+  {
+    "provider": "builtin",
+    "name": "Built In",
+    "queries": [
+      "software engineer"
+    ],
+    "group": "board"
+  },
+  {
+    "provider": "occ",
+    "name": "OCC México",
+    "queries": [
+      "software"
+    ],
+    "group": "board"
+  },
+  {
+    "provider": "vdab",
+    "name": "VDAB",
+    "vdab": {
+      "keywords": [
+        "software developer"
+      ]
+    },
+    "group": "board"
+  }
+]

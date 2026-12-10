@@ -29,3 +29,23 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Career Ops provider port
+
+The files in `data/sources/career-ops` retain Career Ops provider parsing and
+request logic from revision `328b789d` under the MIT notice above. Career Book
+supplies the router, app search preferences, a portable URL implementation and
+a bounded fetch transport. The app runs independently of Career Ops. The
+`data/source-catalog.json` starter entries use public examples and board
+configuration from Career Ops. They contain no user profile or application data.
+
+The registry contains 111 of the 115 modules. The current exceptions are
+listed in `data/sources/unavailable.json`, which also records two separate
+browser scanners. Some ports need an employer URL or employer-specific
+configuration. Native and browser compatibility can differ for providers
+that depend on cross-origin requests, session cookies or Web Crypto.
+
+The app tries a rotating subset of the starter catalog during each refresh.
+After seven days, it refreshes while the app is active or on the next app
+resume. It keeps cached results during a network failure. Saved jobs are
+stored independently.

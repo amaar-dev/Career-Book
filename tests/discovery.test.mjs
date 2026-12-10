@@ -50,7 +50,8 @@ test('directory expiry, corrupt network response, no network, fresh cache and ro
   assert.deepEqual((await load(now, async () => ({}))).ids, ['backup']);
   assert.deepEqual((await load(now, async () => ['one','two','three','one','/bad'])).ids, ['one','two','three']);
   assert.equal((await load(now + 1, async () => assert.fail())).stale, undefined);
-  const fallback = await load(now + day, async () => { throw Error(); });
+  assert.equal((await load(now + 7 * day - 1, async () => assert.fail())).stale, undefined);
+  const fallback = await load(now + 7 * day, async () => { throw Error(); });
   assert.ok(fallback.stale);
   const taken = new Set(['ashby:one']);
   const selected = chooseBoards(fallback.ids, 'ashby', 0, 1, taken, {}, now);
