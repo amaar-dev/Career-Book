@@ -136,3 +136,42 @@ test('CV Library opens the selected stable version and distinguishes sample cont
   assert.match(render(Library, { cvs: [] }), /no CV versions yet/);
   assert.match(render(CVDetails, {}), /CV unavailable/);
 });
+
+test('Prepare Application renders blank CV placeholders and gives jobs their own PDF filename', () => {
+  const { default: Prepare } = load('../screens/PrepareApplicationScreen.js');
+  const { default: Fields } = load('../components/CVDraftFields.js');
+  const { newCV } = require('../logic/cvDrafts.js');
+  const fixture = newCV(job);
+  assert.equal(fixture.name, 'Python_Engineer_CV');
+  const html = render(Prepare, { job, library: [] });
+  for (const label of ['Python_Engineer_CV', 'Full name', 'Email address', 'LinkedIn', 'Add experience', 'Add education', 'Core skills', 'Download PDF']) {
+    assert.ok(html.includes(label), label);
+  }
+  fixture.content.experience = [{ id:'a', from:'', to:'', jobTitle:'', companyName:'', description:'' }];
+  fixture.content.education = [{ id:'b', from:'', to:'', schoolName:'', qualification:'', description:'' }];
+  const filled = render(Fields, { cv:fixture, change:()=>{} });
+  for (const label of ['Job title', 'Company name', 'School name', 'Degree, certificate or diploma', 'MM/YYYY']) assert.ok(filled.includes(label), label);
+});
+
+test('web PDF download uses the generated PDF blob and requested filename', async () => {
+  const { downloadCV } = load('../data/downloadCV.js');
+  const { newCV } = require('../logic/cvDrafts.js');
+  const cv = newCV(job);
+  cv.contact.fullName = 'Example Candidate';
+  let clicked;
+  const previous = globalThis.document;
+  globalThis.document = {
+    createElement: () => ({ click() { clicked = { href: this.href, name: this.download }; }, remove() {} }),
+    body: { appendChild() {} },
+  };
+  try {
+    assert.equal(await downloadCV(cv), true);
+    assert.equal(clicked.name, 'Python_Engineer_CV.pdf');
+    const file = await fetch(clicked.href);
+    assert.equal(file.headers.get('content-type'), 'application/pdf');
+    assert.match(await file.text(), /^%PDF-1\.4/);
+  } finally {
+    if (previous) globalThis.document = previous;
+    else delete globalThis.document;
+  }
+});

@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { BackHandler, Platform, Pressable, SafeAreaView, StatusBar, StyleSheet, Text, View } from 'react-native';
+import Screen from '../components/Screen';
+import useCVDocuments from '../logic/useCVDocuments';
 import SideMenu from '../components/SideMenu';
 import useVacancies from '../logic/useVacancies';
 import samples from '../data/samples.json';
@@ -23,11 +25,11 @@ const pages = [
   { id: 'cvs', label: 'CV Library' },
 ];
 
-const { cvs, applications } = samples;
+const { cvs: sampleCVs, applications } = samples;
 const jobs = samples.jobs.map(({ daysAgo, ...job }) => ({
   ...job, publishedAt: daysAgo == null ? null : Date.now() - daysAgo * 86400000,
 }));
-const drafts = applications.filter((application) => !application.submittedOn);
+const sampleDrafts = applications.filter((application) => !application.submittedOn);
 const submissions = applications.filter((application) => application.submittedOn);
 
 export default function AppNavigator() {
@@ -36,6 +38,9 @@ export default function AppNavigator() {
   const swipeStart = useRef(null);
   const route = routes[routes.length - 1];
   const search = useVacancies(route.page === 'search');
+  const cvStore = useCVDocuments();
+  const cvs = [...cvStore.versions, ...sampleCVs];
+  const drafts = [...cvStore.drafts, ...sampleDrafts.filter(item => !cvStore.drafts.some(draft => item.jobId === draft.jobId))];
   const canGoBack = routes.length > 1;
   const supportsSwipeBack = Platform.OS === 'ios' || Platform.OS === 'web';
 
@@ -94,11 +99,27 @@ export default function AppNavigator() {
     setRoutes(previous => [...previous, { page: 'cv-details', cvId }]);
   }
 
+  function editCV(cvId) {
+    setRoutes(previous => [...previous, { page: 'cv-edit', cvId }]);
+  }
+
   const openJob = job => push('details', job);
-  const openPreparation = value => push('prepare', typeof value === 'string' ? jobs.find(j => j.id === value) : value);
+  const openPreparation = value => {
+    const vacancy = typeof value === 'string'
+      ? cvStore.drafts.find(item => item.jobId === value)?.job || jobs.find(item => item.id === value)
+      : value;
+    if (vacancy) push('prepare', vacancy);
+  };
   const job = route.job;
   const draft = drafts.find((item) => item.jobId === route.jobId);
-  const cv = cvs.find((item) => item.id === draft?.cvId);
+  const cv = cvs.find(item => item.id === (route.cvId || draft?.cvId));
+  const cvReady = cvStore.loadState === 'ready';
+  const unavailable = (
+    <Screen title={cvStore.loadState === 'loading' ? 'Opening CV drafts…' : 'CV drafts unavailable'}>
+      <Text style={ui.body}>{cvStore.loadState === 'loading'
+        ? 'Loading your saved data.' : 'Saved CVs could not be read. Reopen the app to try again.'}</Text>
+    </Screen>
+  );
 
   let page;
   switch (route.page) {
@@ -115,16 +136,20 @@ export default function AppNavigator() {
       page = <ApplicationTrackerScreen submissions={submissions} jobs={jobs} />;
       break;
     case 'cvs':
-      page = <CVLibraryScreen cvs={cvs} openCV={openCV} />;
+      page = <CVLibraryScreen cvs={cvs} openCV={openCV} newCV={() => editCV()} loadState={cvStore.loadState} />;
       break;
     case 'cv-details':
-      page = <CVDetailsScreen cv={cvs.find(item => item.id === route.cvId)} />;
+      page = <CVDetailsScreen key={route.cvId} cv={cv} editCV={editCV} />;
+      break;
+    case 'cv-edit':
+      page = cvReady ? <PrepareApplicationScreen key={route.cvId || 'new'} cv={cv} save={cvStore.save} /> : unavailable;
       break;
     case 'details':
       page = <JobDetailsScreen search={search} job={job} openPreparation={openPreparation} />;
       break;
     case 'prepare':
-      page = <PrepareApplicationScreen job={job} draft={draft} cv={cv} />;
+      page = cvReady ? <PrepareApplicationScreen key={job.id} job={job} draft={draft} cv={cv}
+        library={cvStore.versions} save={cvStore.save} /> : unavailable;
       break;
     default:
       page = <HomeScreen navigate={navigate} />;
@@ -166,7 +191,7 @@ export default function AppNavigator() {
         {menuOpen && (
           <SideMenu
             pages={pages}
-            currentPage={[...routes].reverse().find((entry) => !entry.jobId && !entry.cvId)?.page}
+            currentPage={[...routes].reverse().find(entry => pages.some(item => item.id === entry.page))?.page}
             onNavigate={navigate}
             onDismiss={() => setMenuOpen(false)}
           />
