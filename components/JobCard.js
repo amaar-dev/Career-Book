@@ -1,5 +1,6 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { place } from '../logic/search';
 import { colors, ui } from '../theme';
 
 export default function JobCard({ job, status, detail, action, onPress }) {
@@ -7,7 +8,7 @@ export default function JobCard({ job, status, detail, action, onPress }) {
     <>
       <Text style={ui.eyebrow}>{job.company}</Text>
       <Text style={ui.heading}>{job.title}</Text>
-      <Text style={ui.body}>{job.location}, {job.arrangement}</Text>
+      <Text style={ui.body} numberOfLines={1}>{place(job)}</Text>
       {status && <Text style={ui.strong}>{status}</Text>}
       {detail && <Text style={ui.body}>{detail}</Text>}
       {action && <Text style={styles.action}>{action}  ›</Text>}

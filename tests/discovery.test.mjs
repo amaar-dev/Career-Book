@@ -207,3 +207,20 @@ test('network requests time out and reject HTTP errors', async t => {
   globalThis.fetch.mock.mockImplementation(async()=>({ok:false,status:429}));
   await assert.rejects(request('https://example.org/'),/429/);
 });
+
+test('job locations show the work mode plus one area and keep the source data intact', () => {
+  const regions = 'emote, Warszawa, lower-silesian, kuyavian-pomeranian, lodz, lublin, lubusz, lesser-poland, opole, subcarpathian, podlaskie, pomeranian, silesian, holy-cross, warmian-masurian, greater-poland, west-pomeranian';
+  const job = vacancy('regions', 'Engineer', { location: regions });
+  assert.equal(place(job), 'Remote · Warszawa');
+  assert.equal(job.location, regions);
+  for (const [location, arrangement, expected] of [
+    ['Remote, Remote', '', 'Remote'],
+    ['Remote (United States)', 'Remote', 'Remote · United States'],
+    ['Warszawa (Hybrid), Kraków', '', 'Hybrid · Warszawa'],
+    ['London; Manchester', 'OnSite', 'On-site · London'],
+    ['Islamabad, Pakistan', '', 'Islamabad'],
+    ['United States / Canada', 'Remote', 'Remote · United States'],
+    ['', 'Remote', 'Remote'],
+    ['3 locations', '', 'Location unspecified'],
+  ]) assert.equal(place({ location, arrangement }), expected, location);
+});

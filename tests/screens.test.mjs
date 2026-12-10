@@ -175,3 +175,20 @@ test('web PDF download uses the generated PDF blob and requested filename', asyn
     else delete globalThis.document;
   }
 });
+
+test('search, saved jobs, job details and draft cards hide trailing location tags', () => {
+  const regions = { ...job, location: 'Remote, Warszawa, lower-silesian, kuyavian-pomeranian', arrangement: '' };
+  const search = state();
+  search.cache.jobs = [regions];
+  search.saved = toggleSaved([], regions);
+  const { default: DraftCard } = load('../components/JobCard.js');
+  for (const html of [
+    render(Search, { search, samples: [] }),
+    render(Saved, { search }),
+    render(Details, { job: regions, search }),
+    render(DraftCard, { job: regions }),
+  ]) {
+    assert.match(html, /Remote · Warszawa/);
+    assert.doesNotMatch(html, /lower-silesian|kuyavian-pomeranian/);
+  }
+});

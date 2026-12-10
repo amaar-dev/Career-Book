@@ -55,7 +55,7 @@ export default function VacancyCard({ job, saved, toggle, openJob, showSavedDate
         {showSavedDate && Boolean(job.notes) && <Text numberOfLines={2} style={ui.body}>{job.notes}</Text>}
         <View style={styles.meta}>
           <Text style={styles.date}>{postingDate(job.publishedAt)}</Text>
-          <Text style={styles.location} numberOfLines={2}>{place(job)}</Text>
+          <Text style={styles.location} numberOfLines={1}>{place(job)}</Text>
         </View>
       </View>
     </View>

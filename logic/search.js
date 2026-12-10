@@ -125,13 +125,30 @@ export function postingDate(value) {
   return new Date(value).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
+const workplacePattern = /\b(remote|emote|hybrid|on[\s-]?site|in[\s-]?office)\b/i;
+const locationSeparators = /\s*[,;|·•\n]\s*|\s+[/–—]\s+/;
+const noLocation = /^(?:[-–—]+|n\/?a|unspecified|unknown|location unspecified|\d+ (?:locations|offices))$/i;
+
+function workplace(value) {
+  const type = workplacePattern.exec(value)?.[0].toLowerCase();
+  if (!type) return '';
+  if (type === 'remote' || type === 'emote') return 'Remote';
+  if (type === 'hybrid') return 'Hybrid';
+  return 'On-site';
+}
+
 export function place(job) {
-  const location = job.location?.trim() || '';
-  const arrangement = job.arrangement?.trim() || '';
-  if (location && arrangement && !location.toLowerCase().includes(arrangement.toLowerCase())) {
-    return arrangement + ' · ' + location;
-  }
-  return location || arrangement || 'Location unspecified';
+  const rawLocation = job.location?.trim() || '';
+  const arrangement = workplace(job.arrangement?.trim() || '') || workplace(rawLocation);
+  // Boards can send an entire list of eligible cities or regions. Use the
+  // first area for display and keep the source location on the job record.
+  const area = rawLocation.split(locationSeparators)
+    .map(part => part.replace(workplacePattern, '')
+      .replace(/^[\s:()[\]–—-]+|[\s:()[\]–—-]+$/g, '')
+      .replace(/^(?:within|in|only)\s+/i, '')
+      .trim())
+    .find(part => part && !noLocation.test(part));
+  return [arrangement, area].filter(Boolean).join(' · ') || 'Location unspecified';
 }
 
 export function samePosting(a, b) {
