@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { recordSubmission, submissionFor } from './submissions';
+import { recordSubmission, submissionFor, updateSubmission } from './submissions';
 import { readCache, writeCache } from '../data/cache';
 import { CV_STORAGE_KEY, emptyDocuments, restoreDocuments, storeCV } from './cvDrafts';
 
@@ -44,5 +44,9 @@ export default function useCVDocuments() {
     state => recordSubmission(state, job),
     state => submissionFor(state.submissions, job),
   );
-  return { ...documents, loadState, save, markApplied };
+  const updateApplication = (jobId, changes) => update(
+    state => updateSubmission(state, jobId, changes),
+    state => state.submissions.find(item => item.jobId === jobId),
+  );
+  return { ...documents, loadState, save, markApplied, updateApplication };
 }

@@ -25,3 +25,22 @@ export function recordSubmission(documents, job, now = Date.now()) {
     submissions: [entry, ...submissions],
   };
 }
+
+export const applicationStatuses = Object.freeze([
+  'Applied', 'Awaiting response', 'Interview', 'Offer', 'Rejected', 'Withdrawn', 'Closed',
+]);
+
+export function updateSubmission(documents, jobId, changes) {
+  const existing = documents.submissions.find(item => item.jobId === jobId);
+  if (!existing) throw new Error('This application could not be found.');
+  const { status, comment } = changes;
+  if (!applicationStatuses.includes(status)) throw new Error('Choose an application status.');
+  if (typeof comment !== 'string' || comment.length > 4000) throw new Error('Use up to 4,000 characters for the comment.');
+  return {
+    ...documents,
+    submissions: documents.submissions.map(item => item.jobId === jobId ? {
+      ...item, status, comment: comment.trim(),
+      ...(changes.replyAttachment !== undefined ? { replyAttachment: changes.replyAttachment } : {}),
+    } : item),
+  };
+}

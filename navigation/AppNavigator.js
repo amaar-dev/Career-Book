@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { BackHandler, Platform, Pressable, SafeAreaView, StatusBar, StyleSheet, Text, View } from 'react-native';
 import { samePosting } from '../logic/search';
 import { submissionFor } from '../logic/submissions';
+import ApplicationDetailsScreen from '../screens/ApplicationDetailsScreen';
 import ConfirmApplicationScreen from '../screens/ConfirmApplicationScreen';
 import Screen from '../components/Screen';
 import useCVDocuments from '../logic/useCVDocuments';
@@ -121,6 +122,8 @@ export default function AppNavigator() {
   const draft = drafts.find(item => item.job ? job && samePosting(item.job, job) : item.jobId === route.jobId);
   const recorded = submissionFor(cvStore.submissions, job);
   const confirmApplication = () => push('confirm-applied', job);
+  const openApplication = entry => setRoutes(previous => [...previous, { page: 'application-details', applicationId: entry.jobId }]);
+  const activeApplication = cvStore.submissions.find(entry => entry.jobId === route.applicationId);
   const openCVSnapshot = snapshot => setRoutes(previous => [...previous, { page: 'cv-snapshot', snapshot }]);
   const cv = cvs.find(item => item.id === (route.cvId || draft?.cvId));
   const cvReady = cvStore.loadState === 'ready';
@@ -143,13 +146,17 @@ export default function AppNavigator() {
       page = <DraftApplicationsScreen drafts={drafts} jobs={jobs} openPreparation={openPreparation} />;
       break;
     case 'tracker':
-      page = <ApplicationTrackerScreen submissions={submissions} jobs={jobs} openCVSnapshot={openCVSnapshot} />;
+      page = <ApplicationTrackerScreen submissions={submissions} jobs={jobs} openApplication={openApplication} />;
       break;
     case 'cvs':
       page = <CVLibraryScreen cvs={cvs} openCV={openCV} newCV={() => editCV()} loadState={cvStore.loadState} />;
       break;
     case 'cv-details':
       page = <CVDetailsScreen key={route.cvId} cv={cv} editCV={editCV} />;
+      break;
+    case 'application-details':
+      page = activeApplication ? <ApplicationDetailsScreen key={activeApplication.jobId} application={activeApplication}
+        save={cvStore.updateApplication} openCVSnapshot={openCVSnapshot} /> : unavailable;
       break;
     case 'cv-snapshot':
       page = <CVDetailsScreen cv={route.snapshot} readOnly />;
@@ -166,7 +173,7 @@ export default function AppNavigator() {
       break;
     case 'details':
       page = <JobDetailsScreen search={search} job={job} openPreparation={openPreparation}
-        onViewSubmission={recorded ? () => navigate('tracker') : undefined}
+        onViewSubmission={recorded ? () => openApplication(recorded) : undefined}
         onMarkApplied={cvReady && !recorded && job.sourceUrl ? confirmApplication : undefined} />;
       break;
     case 'prepare':

@@ -205,8 +205,22 @@ test('application confirmation is explicit and history shows a read-only CV snap
   assert.match(html, /CV on your draft/);
   assert.equal(called, false);
   const saved = { job, jobId:job.id, status:'Awaiting response', submittedOn:cv.updatedAt, cvSnapshot:cv };
-  assert.match(render(Tracker, { submissions:[saved], jobs:[], openCVSnapshot:()=>{} }), /View CV used/);
+  assert.match(render(Tracker, { submissions:[saved], jobs:[], openApplication:()=>{} }), /View application/);
   const detail = render(CVDetails, { cv, readOnly:true, editCV:()=>{} });
   assert.match(detail, /CV recorded at submission/);
   assert.doesNotMatch(detail, /Edit CV/);
+});
+
+test('tracked applications open an editor with current status, comment, reply and the preserved CV', () => {
+  const { default: Tracker } = load('../screens/ApplicationTrackerScreen.js');
+  const { default: Application } = load('../screens/ApplicationDetailsScreen.js');
+  const application = { job, jobId:job.id, submittedOn:'2026-12-10T11:00:00Z', status:'Interview', comment:'Meeting confirmed',
+    cvSnapshot:{ id:'cv', name:'Technical CV' }, replyAttachment:{ id:'reply', name:'Invitation.pdf', size:240 } };
+  const tracker = render(Tracker, { submissions:[application], jobs:[], openApplication:()=>{} });
+  assert.match(tracker, /View application/);
+  assert.match(tracker, /Interview/);
+  const html = render(Application, { application, save:()=>{}, openCVSnapshot:()=>{} });
+  for (const label of ['Interview', 'Meeting confirmed', 'Invitation.pdf', 'Download reply', 'Remove reply', 'Closed', 'Technical CV']) {
+    assert.ok(html.includes(label), label);
+  }
 });

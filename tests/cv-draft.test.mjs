@@ -121,3 +121,27 @@ test('confirming without a draft records no CV and leaves other drafts alone', a
   assert.equal(submitted.drafts.length, 1);
   assert.equal(submitted.submissions[0].cvSnapshot, null);
 });
+
+test('application changes preserve submission date and CV, and support closing without deletion', async () => {
+  const { recordSubmission, updateSubmission } = await import('../logic/submissions.js');
+  const originalCV = sample();
+  const prepared = storeCV(emptyDocuments, originalCV, { job: vacancy, notes:'Preparation note' });
+  const original = recordSubmission(prepared, vacancy, Date.UTC(2026, 11, 10));
+  const attachment = { id:'file-1', name:'reply.eml', size:42 };
+  const edited = updateSubmission(original, vacancy.id, { status:'Interview', comment:'  Interview scheduled.  ', replyAttachment:attachment });
+  const [persisted] = restoreDocuments(JSON.parse(JSON.stringify(edited))).submissions;
+  assert.equal(persisted.status, 'Interview');
+  assert.equal(persisted.comment, 'Interview scheduled.');
+  assert.equal(persisted.notes, 'Preparation note');
+  assert.equal(persisted.submittedOn, original.submissions[0].submittedOn);
+  assert.deepEqual(persisted.cvSnapshot, original.submissions[0].cvSnapshot);
+  assert.deepEqual(persisted.replyAttachment, attachment);
+  const closed = updateSubmission(edited, vacancy.id, { status:'Closed', comment:'Position filled' });
+  assert.equal(closed.submissions.length, 1);
+  assert.equal(closed.submissions[0].status, 'Closed');
+  assert.deepEqual(closed.submissions[0].replyAttachment, attachment);
+  const removed = updateSubmission(closed, vacancy.id, { status:'Closed', comment:'Position filled', replyAttachment:null });
+  assert.equal(removed.submissions[0].replyAttachment, null);
+  assert.throws(() => updateSubmission(original, vacancy.id, { status:'bogus', comment:'' }), /status/);
+  assert.throws(() => updateSubmission(original, 'missing', { status:'Applied', comment:'' }), /not be found/);
+});

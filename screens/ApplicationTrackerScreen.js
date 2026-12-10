@@ -6,7 +6,7 @@ import TrackerTabs from '../components/TrackerTabs';
 import { formatCVDate } from '../logic/cvVersions';
 import { ui } from '../theme';
 
-export default function ApplicationTrackerScreen({ submissions, jobs, openCVSnapshot }) {
+export default function ApplicationTrackerScreen({ submissions, jobs, openApplication }) {
   const [activeTab, setActiveTab] = useState('Applied');
   const visible = activeTab === 'Applied'
     ? submissions
@@ -28,8 +28,8 @@ export default function ApplicationTrackerScreen({ submissions, jobs, openCVSnap
               status={sample ? 'Sample · ' + application.status : application.status}
               detail={['Submitted ' + formatCVDate(application.submittedOn),
                 sample ? '' : snapshot ? 'CV · ' + snapshot.name : 'No CV recorded'].filter(Boolean).join('\n')}
-              action={snapshot ? 'View CV used' : undefined}
-              onPress={snapshot && openCVSnapshot ? () => openCVSnapshot(snapshot) : undefined}
+              action={!sample && openApplication ? 'View application' : undefined}
+              onPress={!sample && openApplication ? () => openApplication(application) : undefined}
             />
           );
         })}
