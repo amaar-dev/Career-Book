@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { recordSubmission, submissionFor } from './submissions';
 import { readCache, writeCache } from '../data/cache';
 import { CV_STORAGE_KEY, emptyDocuments, restoreDocuments, storeCV } from './cvDrafts';
 
@@ -19,18 +20,29 @@ export default function useCVDocuments() {
     return () => { mounted = false; };
   }, []);
 
-  function save(cv, options) {
-    if (loadState !== 'ready') return Promise.reject(new Error('CV storage is unavailable. Reopen the app and try again.'));
+  function update(makeNext, result) {
+    if (loadState !== 'ready') return Promise.reject(new Error('Application storage is unavailable. Reopen the app and try again.'));
     const operation = pending.current.then(async () => {
-      const next = storeCV(latest.current, cv, options);
-      await writeCache(CV_STORAGE_KEY, next);
-      latest.current = next;
-      setDocuments(next);
-      return next.versions.find(item => item.id === cv.id);
+      const previous = latest.current;
+      const next = makeNext(previous);
+      if (next !== previous) {
+        await writeCache(CV_STORAGE_KEY, next);
+        latest.current = next;
+        setDocuments(next);
+      }
+      return result(next);
     });
     pending.current = operation.catch(() => {});
     return operation;
   }
 
-  return { ...documents, loadState, save };
+  const save = (cv, options) => update(
+    state => storeCV(state, cv, options),
+    state => state.versions.find(item => item.id === cv.id),
+  );
+  const markApplied = job => update(
+    state => recordSubmission(state, job),
+    state => submissionFor(state.submissions, job),
+  );
+  return { ...documents, loadState, save, markApplied };
 }

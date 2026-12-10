@@ -1,5 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { BackHandler, Platform, Pressable, SafeAreaView, StatusBar, StyleSheet, Text, View } from 'react-native';
+import { samePosting } from '../logic/search';
+import { submissionFor } from '../logic/submissions';
+import ConfirmApplicationScreen from '../screens/ConfirmApplicationScreen';
 import Screen from '../components/Screen';
 import useCVDocuments from '../logic/useCVDocuments';
 import SideMenu from '../components/SideMenu';
@@ -30,7 +33,7 @@ const jobs = samples.jobs.map(({ daysAgo, ...job }) => ({
   ...job, publishedAt: daysAgo == null ? null : Date.now() - daysAgo * 86400000,
 }));
 const sampleDrafts = applications.filter((application) => !application.submittedOn);
-const submissions = applications.filter((application) => application.submittedOn);
+const sampleSubmissions = applications.filter((application) => application.submittedOn);
 
 export default function AppNavigator() {
   const [routes, setRoutes] = useState([{ page: 'home' }]);
@@ -40,7 +43,11 @@ export default function AppNavigator() {
   const search = useVacancies(route.page === 'search');
   const cvStore = useCVDocuments();
   const cvs = [...cvStore.versions, ...sampleCVs];
-  const drafts = [...cvStore.drafts, ...sampleDrafts.filter(item => !cvStore.drafts.some(draft => item.jobId === draft.jobId))];
+  const drafts = [...cvStore.drafts, ...sampleDrafts.filter(item =>
+    !cvStore.drafts.some(draft => item.jobId === draft.jobId)
+    && !cvStore.submissions.some(entry => item.jobId === entry.jobId))];
+  const submissions = [...cvStore.submissions, ...sampleSubmissions.filter(item =>
+    !cvStore.submissions.some(entry => item.jobId === entry.jobId))];
   const canGoBack = routes.length > 1;
   const supportsSwipeBack = Platform.OS === 'ios' || Platform.OS === 'web';
 
@@ -111,7 +118,10 @@ export default function AppNavigator() {
     if (vacancy) push('prepare', vacancy);
   };
   const job = route.job;
-  const draft = drafts.find((item) => item.jobId === route.jobId);
+  const draft = drafts.find(item => item.job ? job && samePosting(item.job, job) : item.jobId === route.jobId);
+  const recorded = submissionFor(cvStore.submissions, job);
+  const confirmApplication = () => push('confirm-applied', job);
+  const openCVSnapshot = snapshot => setRoutes(previous => [...previous, { page: 'cv-snapshot', snapshot }]);
   const cv = cvs.find(item => item.id === (route.cvId || draft?.cvId));
   const cvReady = cvStore.loadState === 'ready';
   const unavailable = (
@@ -133,7 +143,7 @@ export default function AppNavigator() {
       page = <DraftApplicationsScreen drafts={drafts} jobs={jobs} openPreparation={openPreparation} />;
       break;
     case 'tracker':
-      page = <ApplicationTrackerScreen submissions={submissions} jobs={jobs} />;
+      page = <ApplicationTrackerScreen submissions={submissions} jobs={jobs} openCVSnapshot={openCVSnapshot} />;
       break;
     case 'cvs':
       page = <CVLibraryScreen cvs={cvs} openCV={openCV} newCV={() => editCV()} loadState={cvStore.loadState} />;
@@ -141,15 +151,28 @@ export default function AppNavigator() {
     case 'cv-details':
       page = <CVDetailsScreen key={route.cvId} cv={cv} editCV={editCV} />;
       break;
+    case 'cv-snapshot':
+      page = <CVDetailsScreen cv={route.snapshot} readOnly />;
+      break;
+    case 'confirm-applied':
+      page = cvReady ? <ConfirmApplicationScreen job={job} cv={cv?.sample ? undefined : cv}
+        confirm={async vacancy => {
+          await cvStore.markApplied(vacancy);
+          setRoutes([{ page: 'home' }, { page: 'tracker' }]);
+        }} /> : unavailable;
+      break;
     case 'cv-edit':
       page = cvReady ? <PrepareApplicationScreen key={route.cvId || 'new'} cv={cv} save={cvStore.save} /> : unavailable;
       break;
     case 'details':
-      page = <JobDetailsScreen search={search} job={job} openPreparation={openPreparation} />;
+      page = <JobDetailsScreen search={search} job={job} openPreparation={openPreparation}
+        onViewSubmission={recorded ? () => navigate('tracker') : undefined}
+        onMarkApplied={cvReady && !recorded && job.sourceUrl ? confirmApplication : undefined} />;
       break;
     case 'prepare':
       page = cvReady ? <PrepareApplicationScreen key={job.id} job={job} draft={draft} cv={cv}
-        library={cvStore.versions} save={cvStore.save} /> : unavailable;
+        library={cvStore.versions} save={cvStore.save}
+        onMarkApplied={!recorded && job.sourceUrl ? confirmApplication : undefined} /> : unavailable;
       break;
     default:
       page = <HomeScreen navigate={navigate} />;

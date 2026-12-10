@@ -192,3 +192,21 @@ test('search, saved jobs, job details and draft cards hide trailing location tag
     assert.doesNotMatch(html, /lower-silesian|kuyavian-pomeranian/);
   }
 });
+
+test('application confirmation is explicit and history shows a read-only CV snapshot', () => {
+  const { default: Confirm } = load('../screens/ConfirmApplicationScreen.js');
+  const { default: Tracker } = load('../screens/ApplicationTrackerScreen.js');
+  const { default: CVDetails } = load('../screens/CVDetailsScreen.js');
+  const { newCV } = require('../logic/cvDrafts.js');
+  const cv = { ...newCV(job), updatedAt: '2026-12-10T12:00:00Z' };
+  let called = false;
+  const html = render(Confirm, { job, cv, confirm: () => { called = true; } });
+  assert.match(html, /Confirm I applied/);
+  assert.match(html, /CV on your draft/);
+  assert.equal(called, false);
+  const saved = { job, jobId:job.id, status:'Awaiting response', submittedOn:cv.updatedAt, cvSnapshot:cv };
+  assert.match(render(Tracker, { submissions:[saved], jobs:[], openCVSnapshot:()=>{} }), /View CV used/);
+  const detail = render(CVDetails, { cv, readOnly:true, editCV:()=>{} });
+  assert.match(detail, /CV recorded at submission/);
+  assert.doesNotMatch(detail, /Edit CV/);
+});

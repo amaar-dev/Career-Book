@@ -6,7 +6,7 @@ import Screen from '../components/Screen';
 import { ui } from '../theme';
 import { formatCVDate } from '../logic/cvVersions';
 
-export default function CVDetailsScreen({ cv, editCV }) {
+export default function CVDetailsScreen({ cv, editCV, readOnly = false }) {
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   async function exportPDF() {
@@ -33,13 +33,13 @@ export default function CVDetailsScreen({ cv, editCV }) {
   const contact = [cv.contact?.fullName, cv.contact?.location, cv.contact?.email, cv.contact?.linkedin].filter(Boolean);
   const footer = cv.sample ? null : (
     <>
-      <ActionButton label="Edit CV" onPress={() => editCV(cv.id)} />
+      {!readOnly && editCV && <ActionButton label="Edit CV" onPress={() => editCV(cv.id)} />}
       <ActionButton primary label={busy ? 'Exporting…' : 'Download PDF'} disabled={busy} onPress={exportPDF} />
       {!!message && <Text accessibilityLiveRegion="polite" style={ui.body}>{message}</Text>}
     </>
   );
   return (
-    <Screen title={cv.name} context={cv.sample ? 'Sample CV version' : undefined} footer={footer}>
+    <Screen title={cv.name} context={cv.sample ? 'Sample CV version' : readOnly ? 'CV recorded at submission' : undefined} footer={footer}>
       <View style={ui.panel}>
         <Text style={ui.eyebrow}>{cv.version}</Text>
         <Text style={ui.heading}>{cv.role || 'Role unspecified'}</Text>

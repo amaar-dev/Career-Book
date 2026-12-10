@@ -85,3 +85,39 @@ test('long CV exports continue onto additional pages and incomplete fields give 
   assert.throws(() => createCVPDF(cv), /education/);
   assert.equal(linkedinURL('https://linkedin.com.example/in/test'), '');
 });
+
+test('confirmed submissions migrate older saves, clear the matching draft and preserve the exact CV', async () => {
+  const { recordSubmission, submissionFor } = await import('../logic/submissions.js');
+  const cv = sample();
+  const olderSave = restoreDocuments({ versions: [], drafts: [] });
+  assert.deepEqual(olderSave.submissions, []);
+  const draft = storeCV(olderSave, cv, { job: vacancy, notes: 'Before submission' });
+  assert.deepEqual(draft.submissions, []);
+  const now = Date.UTC(2026, 11, 10, 12);
+  const alias = { ...vacancy, id:'alias', sourceUrl:vacancy.sourceUrl + '?utm_campaign=jobs' };
+  const submitted = recordSubmission(draft, alias, now);
+  assert.equal(submitted.drafts.length, 0);
+  const stored = restoreDocuments(JSON.parse(JSON.stringify(submitted)));
+  const entry = submissionFor(stored.submissions, vacancy);
+  assert.equal(entry.status, 'Awaiting response');
+  assert.equal(entry.submittedOn, '2026-12-10T12:00:00.000Z');
+  assert.equal(entry.notes, 'Before submission');
+  assert.equal(entry.cvSnapshot.id, cv.id);
+  assert.equal(recordSubmission(stored, vacancy), stored);
+  const changed = newCV(null, stored.versions[0]);
+  changed.contact.email = 'new@example.com';
+  changed.content.experience[0].companyName = 'Different job';
+  const updates = storeCV(stored, changed);
+  assert.equal(updates.submissions[0].cvSnapshot.contact.email, cv.contact.email);
+  assert.equal(updates.submissions[0].cvSnapshot.content.experience[0].companyName, cv.content.experience[0].companyName);
+  assert.throws(() => storeCV(updates, changed, { job: vacancy }), /already recorded/);
+});
+
+test('confirming without a draft records no CV and leaves other drafts alone', async () => {
+  const { recordSubmission } = await import('../logic/submissions.js');
+  const doc = storeCV(emptyDocuments, sample(), { job: vacancy });
+  const other = { ...vacancy, id:'other', sourceUrl:'https://example.com/jobs/other' };
+  const submitted = recordSubmission(doc, other);
+  assert.equal(submitted.drafts.length, 1);
+  assert.equal(submitted.submissions[0].cvSnapshot, null);
+});

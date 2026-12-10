@@ -6,14 +6,19 @@ import Screen from '../components/Screen';
 import { place, postingDate, samePosting } from '../logic/search';
 import { colors, ui } from '../theme';
 
-export default function JobDetailsScreen({ job, openPreparation, search }) {
+export default function JobDetailsScreen({ job, openPreparation, search, onMarkApplied, onViewSubmission }) {
   const saved = search.saved.find(item => samePosting(item, job));
   const footer = (
     <>
       {Boolean(job.sourceUrl) && (
         <ActionButton primary label="Open posting ↗" onPress={() => openPosting(job)} />
       )}
-      <ActionButton primary={!job.sourceUrl} label="Prepare application" onPress={() => openPreparation(job)} />
+      {onViewSubmission
+        ? <ActionButton label="View application" onPress={onViewSubmission} />
+        : <>
+            <ActionButton primary={!job.sourceUrl} label="Prepare application" onPress={() => openPreparation(job)} />
+            {onMarkApplied && <ActionButton label="Mark as applied" onPress={onMarkApplied} />}
+          </>}
     </>
   );
   return (

@@ -7,7 +7,7 @@ import { copyCV, newCV } from '../logic/cvDrafts';
 import { downloadCV } from '../data/downloadCV';
 import { colors, ui } from '../theme';
 
-export default function PrepareApplicationScreen({ job, draft, cv, library, save }) {
+export default function PrepareApplicationScreen({ job, draft, cv, library, save, onMarkApplied }) {
   const [form, setForm] = useState(() => newCV(job, cv?.sample ? undefined : cv));
   const [notes, setNotes] = useState(draft?.notes || '');
   const [nextStep, setNextStep] = useState(draft?.nextStep || '');
@@ -65,6 +65,7 @@ export default function PrepareApplicationScreen({ job, draft, cv, library, save
         onPress={() => run(async () => {
           if (await downloadCV(savedCV)) setMessage('PDF exported.');
         })} />
+      {onMarkApplied && <ActionButton disabled={busy || changed} label="Mark as applied" onPress={onMarkApplied} />}
       {!!message && <Text accessibilityLiveRegion="polite" style={ui.body}>{message}</Text>}
     </>
   );

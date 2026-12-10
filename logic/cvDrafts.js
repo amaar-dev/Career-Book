@@ -1,5 +1,8 @@
+import { samePosting } from './search.js';
+import { submissionFor } from './submissions.js';
+
 export const CV_STORAGE_KEY = 'career-documents-v1';
-export const emptyDocuments = { versions: [], drafts: [] };
+export const emptyDocuments = { versions: [], drafts: [], submissions: [] };
 export const experienceFields = ['from', 'to', 'jobTitle', 'companyName', 'description'];
 export const educationFields = ['from', 'to', 'schoolName', 'qualification', 'description'];
 export const projectFields = ['name', 'description'];
@@ -77,6 +80,7 @@ export function validateCV(cv, { forExport = false } = {}) {
 }
 
 export function storeCV(documents, cv, { job, notes, nextStep, now = Date.now() } = {}) {
+  if (job && submissionFor(documents.submissions || [], job)) throw new Error('This application is already recorded in the tracker.');
   const nameError = tidy(cv.name) ? '' : 'Enter a CV name.';
   if (nameError) throw new Error(nameError);
   const previous = documents.versions.find(version => version.id === cv.id);
@@ -91,7 +95,7 @@ export function storeCV(documents, cv, { job, notes, nextStep, now = Date.now() 
     jobId: job.id, job: { ...job }, cvId: cv.id, status: 'In preparation',
     notes: tidy(notes), nextStep: tidy(nextStep),
   };
-  return { versions, drafts: [draft, ...documents.drafts.filter(item => item.jobId !== job.id)] };
+  return { ...documents, versions, drafts: [draft, ...documents.drafts.filter(item => !samePosting(item.job, job))] };
 }
 
 export function restoreDocuments(raw) {
@@ -101,5 +105,11 @@ export function restoreDocuments(raw) {
       || raw.drafts.some(item => !item?.job?.id || item.jobId !== item.job.id || !raw.versions.some(cv => cv.id === item.cvId))) {
     throw new Error('Saved CV data could not be read');
   }
-  return raw;
+  const submissions = raw.submissions === undefined ? [] : raw.submissions;
+  if (!Array.isArray(submissions) || submissions.some(item =>
+    !item?.job?.id || item.jobId !== item.job.id || typeof item.submittedOn !== 'string'
+    || !Number.isFinite(Date.parse(item.submittedOn)))) {
+    throw new Error('Saved applications could not be read');
+  }
+  return { ...raw, submissions };
 }
