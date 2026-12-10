@@ -4,7 +4,7 @@ import Screen from '../components/Screen';
 import { colors, ui } from '../theme';
 
 const shortcuts = [
-  { id: 'search', title: 'Find jobs', detail: 'Browse vacancies by role and location.' },
+  { id: 'search', title: 'Find jobs', detail: 'Search by title tag and posting date.' },
   { id: 'drafts', title: 'Continue preparing', detail: 'Pick up your CV and notes for a draft.' },
   { id: 'saved', title: 'Return to saved jobs', detail: 'Revisit vacancies you’ve bookmarked.' },
 ];

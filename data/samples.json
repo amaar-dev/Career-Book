@@ -10,7 +10,7 @@
       "source": "Company careers page",
       "description": "Build reusable React components, fix responsive layout issues and work with a designer to improve the studio’s client websites.",
       "requirements": "A CV that describes your JavaScript work and a link to one relevant project.",
-      "bookmarked": true
+      "daysAgo": 3
     },
     {
       "id": "cedar-mobile",
@@ -22,12 +22,62 @@
       "source": "Company careers page",
       "description": "Help test and build React Native features for an internal mobile app. Pair with an engineer to investigate UI bugs.",
       "requirements": "A CV with one mobile or JavaScript project and a short description of your contribution.",
-      "bookmarked": false
+      "daysAgo": 14
+    },
+    {
+      "id": "sample-0",
+      "title": "Machine Learning Engineer · Python",
+      "company": "Fieldstone AI",
+      "location": "Islamabad",
+      "arrangement": "Hybrid",
+      "daysAgo": 0.2,
+      "source": "Sample",
+      "description": "Example listing for trying title tags, dates and saving."
+    },
+    {
+      "id": "sample-1",
+      "title": "Sales Engineer",
+      "company": "Juniper Works",
+      "location": "Worldwide",
+      "arrangement": "Remote",
+      "daysAgo": 2,
+      "source": "Sample",
+      "description": "Example listing for trying title tags, dates and saving."
+    },
+    {
+      "id": "sample-2",
+      "title": "Python Developer · Scikit-learn",
+      "company": "Elm Analytics",
+      "location": "Pakistan",
+      "arrangement": "Remote",
+      "daysAgo": 9,
+      "source": "Sample",
+      "description": "Example listing for trying title tags, dates and saving."
+    },
+    {
+      "id": "sample-3",
+      "title": "Sales Associate",
+      "company": "Ember Labs",
+      "location": "Karachi",
+      "arrangement": "On-site",
+      "daysAgo": null,
+      "source": "Sample",
+      "description": "Example listing for trying title tags, dates and saving."
     }
   ],
   "cvs": [
-    { "id": "frontend-cv", "name": "Frontend CV", "version": "November 2026", "focus": "React and responsive web projects" },
-    { "id": "mobile-cv", "name": "Mobile CV", "version": "November 2026", "focus": "React Native and mobile projects" }
+    {
+      "id": "frontend-cv",
+      "name": "Frontend CV",
+      "version": "November 2026",
+      "focus": "React and responsive web projects"
+    },
+    {
+      "id": "mobile-cv",
+      "name": "Mobile CV",
+      "version": "November 2026",
+      "focus": "React Native and mobile projects"
+    }
   ],
   "applications": [
     {

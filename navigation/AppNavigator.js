@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { BackHandler, Platform, Pressable, SafeAreaView, StatusBar, StyleSheet, Text, View } from 'react-native';
 import SideMenu from '../components/SideMenu';
+import useVacancies from '../logic/useVacancies';
 import samples from '../data/samples.json';
 import ApplicationTrackerScreen from '../screens/ApplicationTrackerScreen';
 import CVLibraryScreen from '../screens/CVLibraryScreen';
@@ -21,7 +22,10 @@ const pages = [
   { id: 'cvs', label: 'CV Library' },
 ];
 
-const { jobs, cvs, applications } = samples;
+const { cvs, applications } = samples;
+const jobs = samples.jobs.map(({ daysAgo, ...job }) => ({
+  ...job, publishedAt: daysAgo == null ? null : Date.now() - daysAgo * 86400000,
+}));
 const drafts = applications.filter((application) => !application.submittedOn);
 const submissions = applications.filter((application) => application.submittedOn);
 
@@ -30,6 +34,7 @@ export default function AppNavigator() {
   const [menuOpen, setMenuOpen] = useState(false);
   const swipeStart = useRef(null);
   const route = routes[routes.length - 1];
+  const search = useVacancies(route.page === 'search');
   const canGoBack = routes.length > 1;
   const supportsSwipeBack = Platform.OS === 'ios' || Platform.OS === 'web';
 
@@ -42,8 +47,9 @@ export default function AppNavigator() {
     setMenuOpen(false);
   }
 
-  function push(page, jobId) {
-    setRoutes((previous) => [...previous, { page, jobId }]);
+  function push(page, job) {
+    // A refresh must never invalidate a detail screen already being read.
+    setRoutes((previous) => [...previous, { page, jobId: job.id, job }]);
   }
 
   const goBack = useCallback(() => {
@@ -83,19 +89,19 @@ export default function AppNavigator() {
     }
   }
 
-  const openJob = (jobId) => push('details', jobId);
-  const openPreparation = (jobId) => push('prepare', jobId);
-  const job = jobs.find((item) => item.id === route.jobId);
+  const openJob = job => push('details', job);
+  const openPreparation = value => push('prepare', typeof value === 'string' ? jobs.find(j => j.id === value) : value);
+  const job = route.job;
   const draft = drafts.find((item) => item.jobId === route.jobId);
   const cv = cvs.find((item) => item.id === draft?.cvId);
 
   let page;
   switch (route.page) {
     case 'search':
-      page = <SearchScreen jobs={jobs} openJob={openJob} />;
+      page = <SearchScreen search={search} samples={jobs} openJob={openJob} />;
       break;
     case 'saved':
-      page = <SavedJobsScreen jobs={jobs} openJob={openJob} />;
+      page = <SavedJobsScreen search={search} openJob={openJob} />;
       break;
     case 'drafts':
       page = <DraftApplicationsScreen drafts={drafts} jobs={jobs} openPreparation={openPreparation} />;
@@ -107,7 +113,7 @@ export default function AppNavigator() {
       page = <CVLibraryScreen cvs={cvs} />;
       break;
     case 'details':
-      page = <JobDetailsScreen job={job} openPreparation={openPreparation} />;
+      page = <JobDetailsScreen search={search} job={job} openPreparation={openPreparation} />;
       break;
     case 'prepare':
       page = <PrepareApplicationScreen job={job} draft={draft} cv={cv} />;
